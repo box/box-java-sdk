@@ -1244,7 +1244,7 @@ See the endpoint docs at
 
 <!-- sample post_shuttle_reports_v2026.0 -->
 ```
-client.getShuttle().createShuttleReportV2026R0(new ShuttleReportCreateRequestV2026R0(resourceId, ShuttleReportCreateRequestV2026R0FormatField.CSV, Arrays.asList("summary")))
+client.getShuttle().createShuttleReportV2026R0(new ShuttleReportCreateRequestV2026R0(resourceId, ShuttleReportCreateRequestV2026R0FormatField.CSV, Arrays.asList("transfer_overview")))
 ```
 
 ### Arguments
