@@ -247,7 +247,7 @@ public class ShuttleITest {
                     new ShuttleReportCreateRequestV2026R0(
                         resourceId,
                         ShuttleReportCreateRequestV2026R0FormatField.CSV,
-                        Arrays.asList("summary"))));
+                        Arrays.asList("transfer_overview"))));
     assertThrows(
         RuntimeException.class, () -> client.getShuttle().getShuttleReportByIdV2026R0(resourceId));
   }
