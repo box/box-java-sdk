@@ -62,7 +62,7 @@ public class FileSharedLinkField extends SerializableObject {
    */
   @JsonDeserialize(using = FileSharedLinkAccessField.FileSharedLinkAccessFieldDeserializer.class)
   @JsonSerialize(using = FileSharedLinkAccessField.FileSharedLinkAccessFieldSerializer.class)
-  protected EnumWrapper<FileSharedLinkAccessField> access;
+  protected final EnumWrapper<FileSharedLinkAccessField> access;
 
   /**
    * The effective access level for the shared link. This can be a more restrictive access level
@@ -126,6 +126,7 @@ public class FileSharedLinkField extends SerializableObject {
 
   public FileSharedLinkField(
       String url,
+      FileSharedLinkAccessField access,
       FileSharedLinkEffectiveAccessField effectiveAccess,
       FileSharedLinkEffectivePermissionField effectivePermission,
       boolean isPasswordEnabled,
@@ -134,6 +135,7 @@ public class FileSharedLinkField extends SerializableObject {
       FileSharedLinkOneTimePasscodeField oneTimePasscode) {
     super();
     this.url = url;
+    this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
     this.effectiveAccess = new EnumWrapper<FileSharedLinkEffectiveAccessField>(effectiveAccess);
     this.effectivePermission =
         new EnumWrapper<FileSharedLinkEffectivePermissionField>(effectivePermission);
@@ -145,6 +147,7 @@ public class FileSharedLinkField extends SerializableObject {
 
   public FileSharedLinkField(
       String url,
+      FileSharedLinkAccessField access,
       FileSharedLinkEffectiveAccessField effectiveAccess,
       EnumWrapper<FileSharedLinkEffectivePermissionField> effectivePermission,
       boolean isPasswordEnabled,
@@ -153,6 +156,7 @@ public class FileSharedLinkField extends SerializableObject {
       FileSharedLinkOneTimePasscodeField oneTimePasscode) {
     super();
     this.url = url;
+    this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
     this.effectiveAccess = new EnumWrapper<FileSharedLinkEffectiveAccessField>(effectiveAccess);
     this.effectivePermission = effectivePermission;
     this.isPasswordEnabled = isPasswordEnabled;
@@ -163,6 +167,7 @@ public class FileSharedLinkField extends SerializableObject {
 
   public FileSharedLinkField(
       String url,
+      FileSharedLinkAccessField access,
       EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess,
       FileSharedLinkEffectivePermissionField effectivePermission,
       boolean isPasswordEnabled,
@@ -171,6 +176,89 @@ public class FileSharedLinkField extends SerializableObject {
       FileSharedLinkOneTimePasscodeField oneTimePasscode) {
     super();
     this.url = url;
+    this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
+    this.effectiveAccess = effectiveAccess;
+    this.effectivePermission =
+        new EnumWrapper<FileSharedLinkEffectivePermissionField>(effectivePermission);
+    this.isPasswordEnabled = isPasswordEnabled;
+    this.downloadCount = downloadCount;
+    this.previewCount = previewCount;
+    this.oneTimePasscode = oneTimePasscode;
+  }
+
+  public FileSharedLinkField(
+      String url,
+      FileSharedLinkAccessField access,
+      EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess,
+      EnumWrapper<FileSharedLinkEffectivePermissionField> effectivePermission,
+      boolean isPasswordEnabled,
+      long downloadCount,
+      long previewCount,
+      FileSharedLinkOneTimePasscodeField oneTimePasscode) {
+    super();
+    this.url = url;
+    this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
+    this.effectiveAccess = effectiveAccess;
+    this.effectivePermission = effectivePermission;
+    this.isPasswordEnabled = isPasswordEnabled;
+    this.downloadCount = downloadCount;
+    this.previewCount = previewCount;
+    this.oneTimePasscode = oneTimePasscode;
+  }
+
+  public FileSharedLinkField(
+      String url,
+      EnumWrapper<FileSharedLinkAccessField> access,
+      FileSharedLinkEffectiveAccessField effectiveAccess,
+      FileSharedLinkEffectivePermissionField effectivePermission,
+      boolean isPasswordEnabled,
+      long downloadCount,
+      long previewCount,
+      FileSharedLinkOneTimePasscodeField oneTimePasscode) {
+    super();
+    this.url = url;
+    this.access = access;
+    this.effectiveAccess = new EnumWrapper<FileSharedLinkEffectiveAccessField>(effectiveAccess);
+    this.effectivePermission =
+        new EnumWrapper<FileSharedLinkEffectivePermissionField>(effectivePermission);
+    this.isPasswordEnabled = isPasswordEnabled;
+    this.downloadCount = downloadCount;
+    this.previewCount = previewCount;
+    this.oneTimePasscode = oneTimePasscode;
+  }
+
+  public FileSharedLinkField(
+      String url,
+      EnumWrapper<FileSharedLinkAccessField> access,
+      FileSharedLinkEffectiveAccessField effectiveAccess,
+      EnumWrapper<FileSharedLinkEffectivePermissionField> effectivePermission,
+      boolean isPasswordEnabled,
+      long downloadCount,
+      long previewCount,
+      FileSharedLinkOneTimePasscodeField oneTimePasscode) {
+    super();
+    this.url = url;
+    this.access = access;
+    this.effectiveAccess = new EnumWrapper<FileSharedLinkEffectiveAccessField>(effectiveAccess);
+    this.effectivePermission = effectivePermission;
+    this.isPasswordEnabled = isPasswordEnabled;
+    this.downloadCount = downloadCount;
+    this.previewCount = previewCount;
+    this.oneTimePasscode = oneTimePasscode;
+  }
+
+  public FileSharedLinkField(
+      String url,
+      EnumWrapper<FileSharedLinkAccessField> access,
+      EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess,
+      FileSharedLinkEffectivePermissionField effectivePermission,
+      boolean isPasswordEnabled,
+      long downloadCount,
+      long previewCount,
+      FileSharedLinkOneTimePasscodeField oneTimePasscode) {
+    super();
+    this.url = url;
+    this.access = access;
     this.effectiveAccess = effectiveAccess;
     this.effectivePermission =
         new EnumWrapper<FileSharedLinkEffectivePermissionField>(effectivePermission);
@@ -182,6 +270,7 @@ public class FileSharedLinkField extends SerializableObject {
 
   public FileSharedLinkField(
       @JsonProperty("url") String url,
+      @JsonProperty("access") EnumWrapper<FileSharedLinkAccessField> access,
       @JsonProperty("effective_access")
           EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess,
       @JsonProperty("effective_permission")
@@ -192,6 +281,7 @@ public class FileSharedLinkField extends SerializableObject {
       @JsonProperty("one_time_passcode") FileSharedLinkOneTimePasscodeField oneTimePasscode) {
     super();
     this.url = url;
+    this.access = access;
     this.effectiveAccess = effectiveAccess;
     this.effectivePermission = effectivePermission;
     this.isPasswordEnabled = isPasswordEnabled;
@@ -379,7 +469,7 @@ public class FileSharedLinkField extends SerializableObject {
 
     protected String vanityName;
 
-    protected EnumWrapper<FileSharedLinkAccessField> access;
+    protected final EnumWrapper<FileSharedLinkAccessField> access;
 
     protected final EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess;
 
@@ -399,6 +489,7 @@ public class FileSharedLinkField extends SerializableObject {
 
     public Builder(
         String url,
+        FileSharedLinkAccessField access,
         FileSharedLinkEffectiveAccessField effectiveAccess,
         FileSharedLinkEffectivePermissionField effectivePermission,
         boolean isPasswordEnabled,
@@ -407,6 +498,7 @@ public class FileSharedLinkField extends SerializableObject {
         FileSharedLinkOneTimePasscodeField oneTimePasscode) {
       super();
       this.url = url;
+      this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
       this.effectiveAccess = new EnumWrapper<FileSharedLinkEffectiveAccessField>(effectiveAccess);
       this.effectivePermission =
           new EnumWrapper<FileSharedLinkEffectivePermissionField>(effectivePermission);
@@ -418,6 +510,7 @@ public class FileSharedLinkField extends SerializableObject {
 
     public Builder(
         String url,
+        FileSharedLinkAccessField access,
         FileSharedLinkEffectiveAccessField effectiveAccess,
         EnumWrapper<FileSharedLinkEffectivePermissionField> effectivePermission,
         boolean isPasswordEnabled,
@@ -426,6 +519,7 @@ public class FileSharedLinkField extends SerializableObject {
         FileSharedLinkOneTimePasscodeField oneTimePasscode) {
       super();
       this.url = url;
+      this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
       this.effectiveAccess = new EnumWrapper<FileSharedLinkEffectiveAccessField>(effectiveAccess);
       this.effectivePermission = effectivePermission;
       this.isPasswordEnabled = isPasswordEnabled;
@@ -436,6 +530,7 @@ public class FileSharedLinkField extends SerializableObject {
 
     public Builder(
         String url,
+        FileSharedLinkAccessField access,
         EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess,
         FileSharedLinkEffectivePermissionField effectivePermission,
         boolean isPasswordEnabled,
@@ -444,6 +539,7 @@ public class FileSharedLinkField extends SerializableObject {
         FileSharedLinkOneTimePasscodeField oneTimePasscode) {
       super();
       this.url = url;
+      this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
       this.effectiveAccess = effectiveAccess;
       this.effectivePermission =
           new EnumWrapper<FileSharedLinkEffectivePermissionField>(effectivePermission);
@@ -455,6 +551,7 @@ public class FileSharedLinkField extends SerializableObject {
 
     public Builder(
         String url,
+        FileSharedLinkAccessField access,
         EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess,
         EnumWrapper<FileSharedLinkEffectivePermissionField> effectivePermission,
         boolean isPasswordEnabled,
@@ -463,6 +560,89 @@ public class FileSharedLinkField extends SerializableObject {
         FileSharedLinkOneTimePasscodeField oneTimePasscode) {
       super();
       this.url = url;
+      this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
+      this.effectiveAccess = effectiveAccess;
+      this.effectivePermission = effectivePermission;
+      this.isPasswordEnabled = isPasswordEnabled;
+      this.downloadCount = downloadCount;
+      this.previewCount = previewCount;
+      this.oneTimePasscode = oneTimePasscode;
+    }
+
+    public Builder(
+        String url,
+        EnumWrapper<FileSharedLinkAccessField> access,
+        FileSharedLinkEffectiveAccessField effectiveAccess,
+        FileSharedLinkEffectivePermissionField effectivePermission,
+        boolean isPasswordEnabled,
+        long downloadCount,
+        long previewCount,
+        FileSharedLinkOneTimePasscodeField oneTimePasscode) {
+      super();
+      this.url = url;
+      this.access = access;
+      this.effectiveAccess = new EnumWrapper<FileSharedLinkEffectiveAccessField>(effectiveAccess);
+      this.effectivePermission =
+          new EnumWrapper<FileSharedLinkEffectivePermissionField>(effectivePermission);
+      this.isPasswordEnabled = isPasswordEnabled;
+      this.downloadCount = downloadCount;
+      this.previewCount = previewCount;
+      this.oneTimePasscode = oneTimePasscode;
+    }
+
+    public Builder(
+        String url,
+        EnumWrapper<FileSharedLinkAccessField> access,
+        FileSharedLinkEffectiveAccessField effectiveAccess,
+        EnumWrapper<FileSharedLinkEffectivePermissionField> effectivePermission,
+        boolean isPasswordEnabled,
+        long downloadCount,
+        long previewCount,
+        FileSharedLinkOneTimePasscodeField oneTimePasscode) {
+      super();
+      this.url = url;
+      this.access = access;
+      this.effectiveAccess = new EnumWrapper<FileSharedLinkEffectiveAccessField>(effectiveAccess);
+      this.effectivePermission = effectivePermission;
+      this.isPasswordEnabled = isPasswordEnabled;
+      this.downloadCount = downloadCount;
+      this.previewCount = previewCount;
+      this.oneTimePasscode = oneTimePasscode;
+    }
+
+    public Builder(
+        String url,
+        EnumWrapper<FileSharedLinkAccessField> access,
+        EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess,
+        FileSharedLinkEffectivePermissionField effectivePermission,
+        boolean isPasswordEnabled,
+        long downloadCount,
+        long previewCount,
+        FileSharedLinkOneTimePasscodeField oneTimePasscode) {
+      super();
+      this.url = url;
+      this.access = access;
+      this.effectiveAccess = effectiveAccess;
+      this.effectivePermission =
+          new EnumWrapper<FileSharedLinkEffectivePermissionField>(effectivePermission);
+      this.isPasswordEnabled = isPasswordEnabled;
+      this.downloadCount = downloadCount;
+      this.previewCount = previewCount;
+      this.oneTimePasscode = oneTimePasscode;
+    }
+
+    public Builder(
+        String url,
+        EnumWrapper<FileSharedLinkAccessField> access,
+        EnumWrapper<FileSharedLinkEffectiveAccessField> effectiveAccess,
+        EnumWrapper<FileSharedLinkEffectivePermissionField> effectivePermission,
+        boolean isPasswordEnabled,
+        long downloadCount,
+        long previewCount,
+        FileSharedLinkOneTimePasscodeField oneTimePasscode) {
+      super();
+      this.url = url;
+      this.access = access;
       this.effectiveAccess = effectiveAccess;
       this.effectivePermission = effectivePermission;
       this.isPasswordEnabled = isPasswordEnabled;
@@ -486,16 +666,6 @@ public class FileSharedLinkField extends SerializableObject {
     public Builder vanityName(String vanityName) {
       this.vanityName = vanityName;
       this.markNullableFieldAsSet("vanity_name");
-      return this;
-    }
-
-    public Builder access(FileSharedLinkAccessField access) {
-      this.access = new EnumWrapper<FileSharedLinkAccessField>(access);
-      return this;
-    }
-
-    public Builder access(EnumWrapper<FileSharedLinkAccessField> access) {
-      this.access = access;
       return this;
     }
 

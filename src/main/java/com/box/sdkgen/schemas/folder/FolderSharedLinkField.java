@@ -63,7 +63,7 @@ public class FolderSharedLinkField extends SerializableObject {
   @JsonDeserialize(
       using = FolderSharedLinkAccessField.FolderSharedLinkAccessFieldDeserializer.class)
   @JsonSerialize(using = FolderSharedLinkAccessField.FolderSharedLinkAccessFieldSerializer.class)
-  protected EnumWrapper<FolderSharedLinkAccessField> access;
+  protected final EnumWrapper<FolderSharedLinkAccessField> access;
 
   /**
    * The effective access level for the shared link. This can be a more restrictive access level
@@ -129,6 +129,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
   public FolderSharedLinkField(
       String url,
+      FolderSharedLinkAccessField access,
       FolderSharedLinkEffectiveAccessField effectiveAccess,
       FolderSharedLinkEffectivePermissionField effectivePermission,
       boolean isPasswordEnabled,
@@ -137,6 +138,7 @@ public class FolderSharedLinkField extends SerializableObject {
       FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
     super();
     this.url = url;
+    this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
     this.effectiveAccess = new EnumWrapper<FolderSharedLinkEffectiveAccessField>(effectiveAccess);
     this.effectivePermission =
         new EnumWrapper<FolderSharedLinkEffectivePermissionField>(effectivePermission);
@@ -148,6 +150,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
   public FolderSharedLinkField(
       String url,
+      FolderSharedLinkAccessField access,
       FolderSharedLinkEffectiveAccessField effectiveAccess,
       EnumWrapper<FolderSharedLinkEffectivePermissionField> effectivePermission,
       boolean isPasswordEnabled,
@@ -156,6 +159,7 @@ public class FolderSharedLinkField extends SerializableObject {
       FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
     super();
     this.url = url;
+    this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
     this.effectiveAccess = new EnumWrapper<FolderSharedLinkEffectiveAccessField>(effectiveAccess);
     this.effectivePermission = effectivePermission;
     this.isPasswordEnabled = isPasswordEnabled;
@@ -166,6 +170,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
   public FolderSharedLinkField(
       String url,
+      FolderSharedLinkAccessField access,
       EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess,
       FolderSharedLinkEffectivePermissionField effectivePermission,
       boolean isPasswordEnabled,
@@ -174,6 +179,89 @@ public class FolderSharedLinkField extends SerializableObject {
       FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
     super();
     this.url = url;
+    this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
+    this.effectiveAccess = effectiveAccess;
+    this.effectivePermission =
+        new EnumWrapper<FolderSharedLinkEffectivePermissionField>(effectivePermission);
+    this.isPasswordEnabled = isPasswordEnabled;
+    this.downloadCount = downloadCount;
+    this.previewCount = previewCount;
+    this.oneTimePasscode = oneTimePasscode;
+  }
+
+  public FolderSharedLinkField(
+      String url,
+      FolderSharedLinkAccessField access,
+      EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess,
+      EnumWrapper<FolderSharedLinkEffectivePermissionField> effectivePermission,
+      boolean isPasswordEnabled,
+      long downloadCount,
+      long previewCount,
+      FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
+    super();
+    this.url = url;
+    this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
+    this.effectiveAccess = effectiveAccess;
+    this.effectivePermission = effectivePermission;
+    this.isPasswordEnabled = isPasswordEnabled;
+    this.downloadCount = downloadCount;
+    this.previewCount = previewCount;
+    this.oneTimePasscode = oneTimePasscode;
+  }
+
+  public FolderSharedLinkField(
+      String url,
+      EnumWrapper<FolderSharedLinkAccessField> access,
+      FolderSharedLinkEffectiveAccessField effectiveAccess,
+      FolderSharedLinkEffectivePermissionField effectivePermission,
+      boolean isPasswordEnabled,
+      long downloadCount,
+      long previewCount,
+      FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
+    super();
+    this.url = url;
+    this.access = access;
+    this.effectiveAccess = new EnumWrapper<FolderSharedLinkEffectiveAccessField>(effectiveAccess);
+    this.effectivePermission =
+        new EnumWrapper<FolderSharedLinkEffectivePermissionField>(effectivePermission);
+    this.isPasswordEnabled = isPasswordEnabled;
+    this.downloadCount = downloadCount;
+    this.previewCount = previewCount;
+    this.oneTimePasscode = oneTimePasscode;
+  }
+
+  public FolderSharedLinkField(
+      String url,
+      EnumWrapper<FolderSharedLinkAccessField> access,
+      FolderSharedLinkEffectiveAccessField effectiveAccess,
+      EnumWrapper<FolderSharedLinkEffectivePermissionField> effectivePermission,
+      boolean isPasswordEnabled,
+      long downloadCount,
+      long previewCount,
+      FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
+    super();
+    this.url = url;
+    this.access = access;
+    this.effectiveAccess = new EnumWrapper<FolderSharedLinkEffectiveAccessField>(effectiveAccess);
+    this.effectivePermission = effectivePermission;
+    this.isPasswordEnabled = isPasswordEnabled;
+    this.downloadCount = downloadCount;
+    this.previewCount = previewCount;
+    this.oneTimePasscode = oneTimePasscode;
+  }
+
+  public FolderSharedLinkField(
+      String url,
+      EnumWrapper<FolderSharedLinkAccessField> access,
+      EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess,
+      FolderSharedLinkEffectivePermissionField effectivePermission,
+      boolean isPasswordEnabled,
+      long downloadCount,
+      long previewCount,
+      FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
+    super();
+    this.url = url;
+    this.access = access;
     this.effectiveAccess = effectiveAccess;
     this.effectivePermission =
         new EnumWrapper<FolderSharedLinkEffectivePermissionField>(effectivePermission);
@@ -185,6 +273,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
   public FolderSharedLinkField(
       @JsonProperty("url") String url,
+      @JsonProperty("access") EnumWrapper<FolderSharedLinkAccessField> access,
       @JsonProperty("effective_access")
           EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess,
       @JsonProperty("effective_permission")
@@ -195,6 +284,7 @@ public class FolderSharedLinkField extends SerializableObject {
       @JsonProperty("one_time_passcode") FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
     super();
     this.url = url;
+    this.access = access;
     this.effectiveAccess = effectiveAccess;
     this.effectivePermission = effectivePermission;
     this.isPasswordEnabled = isPasswordEnabled;
@@ -382,7 +472,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
     protected String vanityName;
 
-    protected EnumWrapper<FolderSharedLinkAccessField> access;
+    protected final EnumWrapper<FolderSharedLinkAccessField> access;
 
     protected final EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess;
 
@@ -402,6 +492,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
     public Builder(
         String url,
+        FolderSharedLinkAccessField access,
         FolderSharedLinkEffectiveAccessField effectiveAccess,
         FolderSharedLinkEffectivePermissionField effectivePermission,
         boolean isPasswordEnabled,
@@ -410,6 +501,7 @@ public class FolderSharedLinkField extends SerializableObject {
         FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
       super();
       this.url = url;
+      this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
       this.effectiveAccess = new EnumWrapper<FolderSharedLinkEffectiveAccessField>(effectiveAccess);
       this.effectivePermission =
           new EnumWrapper<FolderSharedLinkEffectivePermissionField>(effectivePermission);
@@ -421,6 +513,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
     public Builder(
         String url,
+        FolderSharedLinkAccessField access,
         FolderSharedLinkEffectiveAccessField effectiveAccess,
         EnumWrapper<FolderSharedLinkEffectivePermissionField> effectivePermission,
         boolean isPasswordEnabled,
@@ -429,6 +522,7 @@ public class FolderSharedLinkField extends SerializableObject {
         FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
       super();
       this.url = url;
+      this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
       this.effectiveAccess = new EnumWrapper<FolderSharedLinkEffectiveAccessField>(effectiveAccess);
       this.effectivePermission = effectivePermission;
       this.isPasswordEnabled = isPasswordEnabled;
@@ -439,6 +533,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
     public Builder(
         String url,
+        FolderSharedLinkAccessField access,
         EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess,
         FolderSharedLinkEffectivePermissionField effectivePermission,
         boolean isPasswordEnabled,
@@ -447,6 +542,7 @@ public class FolderSharedLinkField extends SerializableObject {
         FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
       super();
       this.url = url;
+      this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
       this.effectiveAccess = effectiveAccess;
       this.effectivePermission =
           new EnumWrapper<FolderSharedLinkEffectivePermissionField>(effectivePermission);
@@ -458,6 +554,7 @@ public class FolderSharedLinkField extends SerializableObject {
 
     public Builder(
         String url,
+        FolderSharedLinkAccessField access,
         EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess,
         EnumWrapper<FolderSharedLinkEffectivePermissionField> effectivePermission,
         boolean isPasswordEnabled,
@@ -466,6 +563,89 @@ public class FolderSharedLinkField extends SerializableObject {
         FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
       super();
       this.url = url;
+      this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
+      this.effectiveAccess = effectiveAccess;
+      this.effectivePermission = effectivePermission;
+      this.isPasswordEnabled = isPasswordEnabled;
+      this.downloadCount = downloadCount;
+      this.previewCount = previewCount;
+      this.oneTimePasscode = oneTimePasscode;
+    }
+
+    public Builder(
+        String url,
+        EnumWrapper<FolderSharedLinkAccessField> access,
+        FolderSharedLinkEffectiveAccessField effectiveAccess,
+        FolderSharedLinkEffectivePermissionField effectivePermission,
+        boolean isPasswordEnabled,
+        long downloadCount,
+        long previewCount,
+        FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
+      super();
+      this.url = url;
+      this.access = access;
+      this.effectiveAccess = new EnumWrapper<FolderSharedLinkEffectiveAccessField>(effectiveAccess);
+      this.effectivePermission =
+          new EnumWrapper<FolderSharedLinkEffectivePermissionField>(effectivePermission);
+      this.isPasswordEnabled = isPasswordEnabled;
+      this.downloadCount = downloadCount;
+      this.previewCount = previewCount;
+      this.oneTimePasscode = oneTimePasscode;
+    }
+
+    public Builder(
+        String url,
+        EnumWrapper<FolderSharedLinkAccessField> access,
+        FolderSharedLinkEffectiveAccessField effectiveAccess,
+        EnumWrapper<FolderSharedLinkEffectivePermissionField> effectivePermission,
+        boolean isPasswordEnabled,
+        long downloadCount,
+        long previewCount,
+        FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
+      super();
+      this.url = url;
+      this.access = access;
+      this.effectiveAccess = new EnumWrapper<FolderSharedLinkEffectiveAccessField>(effectiveAccess);
+      this.effectivePermission = effectivePermission;
+      this.isPasswordEnabled = isPasswordEnabled;
+      this.downloadCount = downloadCount;
+      this.previewCount = previewCount;
+      this.oneTimePasscode = oneTimePasscode;
+    }
+
+    public Builder(
+        String url,
+        EnumWrapper<FolderSharedLinkAccessField> access,
+        EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess,
+        FolderSharedLinkEffectivePermissionField effectivePermission,
+        boolean isPasswordEnabled,
+        long downloadCount,
+        long previewCount,
+        FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
+      super();
+      this.url = url;
+      this.access = access;
+      this.effectiveAccess = effectiveAccess;
+      this.effectivePermission =
+          new EnumWrapper<FolderSharedLinkEffectivePermissionField>(effectivePermission);
+      this.isPasswordEnabled = isPasswordEnabled;
+      this.downloadCount = downloadCount;
+      this.previewCount = previewCount;
+      this.oneTimePasscode = oneTimePasscode;
+    }
+
+    public Builder(
+        String url,
+        EnumWrapper<FolderSharedLinkAccessField> access,
+        EnumWrapper<FolderSharedLinkEffectiveAccessField> effectiveAccess,
+        EnumWrapper<FolderSharedLinkEffectivePermissionField> effectivePermission,
+        boolean isPasswordEnabled,
+        long downloadCount,
+        long previewCount,
+        FolderSharedLinkOneTimePasscodeField oneTimePasscode) {
+      super();
+      this.url = url;
+      this.access = access;
       this.effectiveAccess = effectiveAccess;
       this.effectivePermission = effectivePermission;
       this.isPasswordEnabled = isPasswordEnabled;
@@ -489,16 +669,6 @@ public class FolderSharedLinkField extends SerializableObject {
     public Builder vanityName(String vanityName) {
       this.vanityName = vanityName;
       this.markNullableFieldAsSet("vanity_name");
-      return this;
-    }
-
-    public Builder access(FolderSharedLinkAccessField access) {
-      this.access = new EnumWrapper<FolderSharedLinkAccessField>(access);
-      return this;
-    }
-
-    public Builder access(EnumWrapper<FolderSharedLinkAccessField> access) {
-      this.access = access;
       return this;
     }
 
