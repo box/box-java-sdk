@@ -42,9 +42,6 @@ public class InvitesManager {
    * be invited this way. An unmanaged user is a free user whose email domain matches one of the
    * enterprise's domains. Availability depends on the enterprise's plan.
    *
-   * <p>This method requires the "Manage An Enterprise" scope enabled for the application, which can
-   * be enabled within the developer console.
-   *
    * @param requestBody Request body of createInvite method
    */
   public Invite createInvite(CreateInviteRequestBody requestBody) {
@@ -62,9 +59,6 @@ public class InvitesManager {
    * invitation and is added to the enterprise automatically after 14 days. Only unmanaged users can
    * be invited this way. An unmanaged user is a free user whose email domain matches one of the
    * enterprise's domains. Availability depends on the enterprise's plan.
-   *
-   * <p>This method requires the "Manage An Enterprise" scope enabled for the application, which can
-   * be enabled within the developer console.
    *
    * @param requestBody Request body of createInvite method
    * @param queryParams Query parameters of createInvite method
@@ -86,9 +80,6 @@ public class InvitesManager {
    * be invited this way. An unmanaged user is a free user whose email domain matches one of the
    * enterprise's domains. Availability depends on the enterprise's plan.
    *
-   * <p>This method requires the "Manage An Enterprise" scope enabled for the application, which can
-   * be enabled within the developer console.
-   *
    * @param requestBody Request body of createInvite method
    * @param headers Headers of createInvite method
    */
@@ -107,9 +98,6 @@ public class InvitesManager {
    * invitation and is added to the enterprise automatically after 14 days. Only unmanaged users can
    * be invited this way. An unmanaged user is a free user whose email domain matches one of the
    * enterprise's domains. Availability depends on the enterprise's plan.
-   *
-   * <p>This method requires the "Manage An Enterprise" scope enabled for the application, which can
-   * be enabled within the developer console.
    *
    * @param requestBody Request body of createInvite method
    * @param queryParams Query parameters of createInvite method
