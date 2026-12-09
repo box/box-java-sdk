@@ -12,11 +12,11 @@ public class CopyFolderRequestBody extends SerializableObject {
   /**
    * An optional new name for the copied folder.
    *
-   * <p>There are some restrictions to the file name. Names containing non-printable ASCII
-   * characters, forward and backward slashes (`/`, `\`), as well as names with trailing spaces are
-   * prohibited.
+   * <p>There are some restrictions to the folder name. Forward and backward slashes (`/`, `\`) are
+   * automatically sanitized. For example, a forward slash is replaced with an underscore (`_`).
    *
-   * <p>Additionally, the names `.` and `..` are not allowed either.
+   * <p>Names containing non-printable ASCII characters, as well as names with trailing spaces, are
+   * prohibited. Additionally, the names `.` and `..` are not allowed either.
    */
   protected String name;
 
