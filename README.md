@@ -28,6 +28,7 @@
 - [Contributing](#contributing)
 - [3rd Party Libraries & Licenses](#3rd-party-libraries--licenses)
 - [FIPS 140-2 Compliance](#fips-140-2-compliance)
+- [Post-Quantum TLS](#post-quantum-tls)
 - [Questions, Bugs, and Feature Requests?](#questions-bugs-and-feature-requests)
 - [Copyright and License](#copyright-and-license)
 
@@ -284,6 +285,15 @@ Maven example:
    </dependency>
 </dependencies>
 ```
+
+# Post-Quantum TLS
+
+The SDK negotiates hybrid post-quantum key exchange (`X25519MLKEM768`) with Box over TLS 1.3 whenever the Java runtime supports it. No SDK configuration is needed.
+Whether a connection is post-quantum protected depends on your runtime version and on any settings that limit connections to TLS 1.2,
+such as a custom `OkHttpClient` built on a `TLSv1.2` `SSLContext` or JVM properties like `jdk.tls.client.protocols`.
+
+For runtime requirements, settings to check, and how to verify negotiation, see the
+[post-quantum TLS guide](https://developer.box.com/guides/security/post-quantum-tls/).
 
 # Questions, Bugs, and Feature Requests?
 
