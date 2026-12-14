@@ -25,6 +25,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetSocketAddress;
+import java.net.ProtocolException;
 import java.net.Proxy;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -91,8 +92,12 @@ public class BoxNetworkClient implements NetworkClient {
     if (username != null && !username.trim().isEmpty() && password != null) {
       String basic = Credentials.basic(username, password, StandardCharsets.UTF_8);
       clientBuilder.proxyAuthenticator(
-          (route, resp) ->
-              resp.request().newBuilder().header("Proxy-Authorization", basic).build());
+          (route, resp) -> {
+            if (basic.equals(resp.request().header("Proxy-Authorization"))) {
+              throw new ProxyAuthenticationException();
+            }
+            return resp.request().newBuilder().header("Proxy-Authorization", basic).build();
+          });
     }
     return new BoxNetworkClient(clientBuilder.build());
   }
@@ -211,6 +216,8 @@ public class BoxNetworkClient implements NetworkClient {
                     (modifiedResponse, interceptor) -> interceptor.afterRequest(modifiedResponse),
                     (o1, o2) -> o2);
 
+      } catch (ProxyAuthenticationException e) {
+        throw new BoxSDKError(e.getMessage(), e);
       } catch (Exception e) {
         exceptionThrown = e;
         numberOfRetriesOnException++;
@@ -487,6 +494,18 @@ public class BoxNetworkClient implements NetworkClient {
     MediaType contentType =
         MediaType.parse(part.contentType != null ? part.contentType : "application/octet-stream");
     return new InputStreamRequestBody(part.getFileStream(), contentType);
+  }
+
+  /**
+   * Raised when the proxy rejects credentials that were already sent. Resending them cannot succeed
+   * and may count towards proxy account lockout, so it must bypass the retry strategy. Extends
+   * {@link ProtocolException} so OkHttp does not retry it on another route either.
+   */
+  private static final class ProxyAuthenticationException extends ProtocolException {
+    ProxyAuthenticationException() {
+      super(
+          "Proxy authentication failed: the proxy rejected the configured credentials (HTTP 407)");
+    }
   }
 
   public static OkHttpClient.Builder getDefaultOkHttpClientBuilder() {

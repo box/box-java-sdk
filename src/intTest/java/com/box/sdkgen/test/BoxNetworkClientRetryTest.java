@@ -3,8 +3,11 @@ package com.box.sdkgen.test;
 import static com.box.sdkgen.serialization.json.JsonManager.jsonToSerializedData;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.box.sdkgen.box.errors.BoxSDKError;
 import com.box.sdkgen.box.jwtauth.BoxJWTAuth;
 import com.box.sdkgen.box.jwtauth.JWTConfig;
 import com.box.sdkgen.internal.utils.PrivateKeyDecryptor;
@@ -16,6 +19,7 @@ import com.box.sdkgen.networking.fetchoptions.ResponseFormat;
 import com.box.sdkgen.networking.fetchresponse.FetchResponse;
 import com.box.sdkgen.networking.interceptors.Interceptor;
 import com.box.sdkgen.networking.network.NetworkSession;
+import com.box.sdkgen.networking.proxyconfig.ProxyConfig;
 import com.box.sdkgen.networking.retries.RetryStrategy;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -35,16 +39,72 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import okhttp3.ConnectionSpec;
+import okhttp3.Credentials;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
+import okhttp3.mockwebserver.Dispatcher;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 
 public class BoxNetworkClientRetryTest {
 
   private final ObjectMapper objectMapper = new ObjectMapper();
+
+  @Test
+  @Timeout(10)
+  public void testRejectedProxyCredentialsOverHttpsAreNotResent() throws Exception {
+    try (MockWebServer proxy = proxyAcceptingOnly("valid-password")) {
+      BoxSDKError error =
+          assertThrows(
+              BoxSDKError.class,
+              () ->
+                  proxiedClient(new BoxNetworkClient(), proxy, "wrong-password")
+                      .fetch(proxiedGet("https://api.box.com/2.0/users/me")));
+
+      assertTrue(error.getMessage().startsWith("Proxy authentication failed"));
+      assertEquals(1, proxy.getRequestCount());
+      assertEquals(
+          proxyCredentials("wrong-password"), proxy.takeRequest().getHeader("Proxy-Authorization"));
+    }
+  }
+
+  @Test
+  @Timeout(10)
+  public void testRejectedProxyCredentialsOverHttpAreNotResent() throws Exception {
+    try (MockWebServer proxy = proxyAcceptingOnly("valid-password")) {
+      BoxSDKError error =
+          assertThrows(
+              BoxSDKError.class,
+              () ->
+                  proxiedClient(testNetworkClient(), proxy, "wrong-password")
+                      .fetch(proxiedGet("http://api.box.test/2.0/users/me")));
+
+      assertTrue(error.getMessage().startsWith("Proxy authentication failed"));
+      assertEquals(2, proxy.getRequestCount());
+      assertNull(proxy.takeRequest().getHeader("Proxy-Authorization"));
+      assertEquals(
+          proxyCredentials("wrong-password"), proxy.takeRequest().getHeader("Proxy-Authorization"));
+    }
+  }
+
+  @Test
+  @Timeout(10)
+  public void testValidProxyCredentialsOverHttpSucceedAfterChallenge() throws Exception {
+    try (MockWebServer proxy = proxyAcceptingOnly("valid-password")) {
+      FetchResponse response =
+          proxiedClient(testNetworkClient(), proxy, "valid-password")
+              .fetch(proxiedGet("http://api.box.test/2.0/users/me"));
+
+      assertEquals(200, response.getStatus());
+      assertEquals(2, proxy.getRequestCount());
+      assertNull(proxy.takeRequest().getHeader("Proxy-Authorization"));
+      assertEquals(
+          proxyCredentials("valid-password"), proxy.takeRequest().getHeader("Proxy-Authorization"));
+    }
+  }
 
   @Test
   public void testNetworkExceptionRetryRegeneratesRequestData() throws Exception {
@@ -330,6 +390,44 @@ public class BoxNetworkClientRetryTest {
       assertNotEquals(firstPayload.jti, secondPayload.jti);
       assertTrue(secondPayload.exp > firstPayload.exp);
     }
+  }
+
+  private MockWebServer proxyAcceptingOnly(String password) throws IOException {
+    MockWebServer proxy = new MockWebServer();
+    proxy.setDispatcher(
+        new Dispatcher() {
+          @Override
+          public MockResponse dispatch(RecordedRequest request) {
+            if (proxyCredentials(password).equals(request.getHeader("Proxy-Authorization"))) {
+              return jsonResponse(200, "{\"ok\":true}");
+            }
+            return new MockResponse()
+                .setResponseCode(407)
+                .addHeader("Proxy-Authenticate", "Basic realm=\"proxy\"");
+          }
+        });
+    proxy.start();
+    return proxy;
+  }
+
+  private BoxNetworkClient proxiedClient(
+      BoxNetworkClient client, MockWebServer proxy, String password) {
+    return client.withProxy(
+        new ProxyConfig.Builder("http://127.0.0.1:" + proxy.getPort())
+            .username("user")
+            .password(password)
+            .build());
+  }
+
+  private FetchOptions proxiedGet(String url) {
+    return new FetchOptions.Builder(url, "GET")
+        .responseFormat(ResponseFormat.JSON)
+        .networkSession(new NetworkSession())
+        .build();
+  }
+
+  private String proxyCredentials(String password) {
+    return Credentials.basic("user", password, StandardCharsets.UTF_8);
   }
 
   private FetchOptions.Builder baseOptions(String url, JsonNode data) {
