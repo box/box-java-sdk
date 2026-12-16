@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.22.0](https://github.com/box/box-java-sdk/compare/v5.21.0...v5.22.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **boxsdkgen:** Make shared link access immutable and required in constructors (box/box-openapi#634) (#2132)
+
+### New Features and Enhancements:
+
+* **boxsdkgen:** add AI sessions API manager and documentation (box/box-openapi[#630](https://github.com/box/box-java-sdk/issues/630)) ([#2100](https://github.com/box/box-java-sdk/issues/2100)) ([c032e6e](https://github.com/box/box-java-sdk/commit/c032e6e63eaf7733adcaef945aa7cd716ac315ff))
+
+
+* **boxsdkgen:** Rename search deleted user IDs to `deleter_user_ids` (box/box-openapi[#631](https://github.com/box/box-java-sdk/issues/631)) ([#2105](https://github.com/box/box-java-sdk/issues/2105)) ([7190a4d](https://github.com/box/box-java-sdk/commit/7190a4d5ef2d13645bceaea5ea23e3f7becca6a9))
+
+
+### Bug Fixes:
+
+* **boxsdkgen:** Stop Java proxy authentication retries after 407 responses (box/box-codegen[#1024](https://github.com/box/box-java-sdk/issues/1024)) ([b3a015c](https://github.com/box/box-java-sdk/commit/b3a015c0ea684e592a733e8ddbaa56b8d630f76d))
+
 ## [5.21.0](https://github.com/box/box-java-sdk/compare/v5.20.0...v5.21.0) (2026-11-18)
 
 
