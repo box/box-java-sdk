@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [11.0.0](https://github.com/box/box-java-sdk/compare/v10.22.0...v11.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* Make shared link access immutable and required in constructors (box/box-openapi#634) (#2132)
+
+### Bug Fixes
+
+* Make shared link access immutable and required in constructors (box/box-openapi[#634](https://github.com/box/box-java-sdk/issues/634)) ([#2132](https://github.com/box/box-java-sdk/issues/2132)) ([e672641](https://github.com/box/box-java-sdk/commit/e672641cc02d96c2f0092a289c680882211b1d31))
+* Stop retries after rejected proxy authentication credentials (box/box-codegen[#1024](https://github.com/box/box-java-sdk/issues/1024)) ([f65e2c6](https://github.com/box/box-java-sdk/commit/f65e2c61102493cb52ead9bc5e21f60d0d367e6e))
+
+
+### New Features and Enhancements
+
+* add AI sessions list and delete APIs (box/box-openapi[#630](https://github.com/box/box-java-sdk/issues/630)) ([#2099](https://github.com/box/box-java-sdk/issues/2099)) ([f2c3ce6](https://github.com/box/box-java-sdk/commit/f2c3ce6307dbe929b887311b3d9911bf5403e431))
+
 ## [10.22.0](https://github.com/box/box-java-sdk/compare/v10.21.0...v10.22.0) (2026-11-18)
 
 
