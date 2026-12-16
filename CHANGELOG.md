@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### ⚠ BREAKING CHANGES
 
-* **boxsdkgen:** Rename search deleted user IDs to `deleter_user_ids` (box/box-openapi#631) (#2105)
+* **boxsdkgen:** Make shared link access immutable and required in constructors (box/box-openapi#634) (#2132)
 
 ### New Features and Enhancements:
 
