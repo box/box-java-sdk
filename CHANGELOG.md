@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-## [11.0.0](https://github.com/box/box-java-sdk/compare/v10.22.0...v11.0.0) (2026-12-16)
+## [10.23.0](https://github.com/box/box-java-sdk/compare/v10.22.0...v10.23.0) (2026-12-16)
 
 
 ### ⚠ BREAKING CHANGES
