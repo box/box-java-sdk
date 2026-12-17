@@ -2,7 +2,7 @@ package com.box.sdkgen.managers.shuttle;
 
 public class GetShuttleSubjectMappingsV2026R0QueryParams {
 
-  /** The unique identifier of the shuttle job whose subject mappings to list. */
+  /** The unique identifier of the Shuttle job whose subject mappings to list. */
   public final String jobId;
 
   /**

@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * A problem encountered while preparing path, subject, or permission mappings for a shuttle job.
+ * A problem encountered while preparing path, subject, or permission mappings for a Shuttle job.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleMappingErrorV2026R0 extends SerializableObject {
@@ -28,7 +28,7 @@ public class ShuttleMappingErrorV2026R0 extends SerializableObject {
           ShuttleMappingErrorV2026R0TypeField.ShuttleMappingErrorV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttleMappingErrorV2026R0TypeField> type;
 
-  /** The unique identifier of the shuttle job this error belongs to. */
+  /** The unique identifier of the Shuttle job this error belongs to. */
   @JsonProperty("job_id")
   protected final String jobId;
 

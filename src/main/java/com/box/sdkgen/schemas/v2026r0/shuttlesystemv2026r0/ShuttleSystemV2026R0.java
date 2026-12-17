@@ -10,13 +10,13 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
 /**
- * A standard representation of a shuttle system. A shuttle system describes a source or destination
+ * A standard representation of a Shuttle system. A Shuttle system describes a source or destination
  * that Shuttle can migrate content to or from, along with its current connection state.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleSystemV2026R0 extends SerializableObject {
 
-  /** The unique identifier for the shuttle system. */
+  /** The unique identifier for the Shuttle system. */
   protected final String id;
 
   /** The value will always be `shuttle_system`. */
@@ -26,7 +26,7 @@ public class ShuttleSystemV2026R0 extends SerializableObject {
       using = ShuttleSystemV2026R0TypeField.ShuttleSystemV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttleSystemV2026R0TypeField> type;
 
-  /** The display name of the shuttle system. */
+  /** The display name of the Shuttle system. */
   protected final String name;
 
   /**
@@ -40,7 +40,7 @@ public class ShuttleSystemV2026R0 extends SerializableObject {
   /** A server-computed display label for the system. */
   protected String label;
 
-  /** The current connection state of the shuttle system. */
+  /** The current connection state of the Shuttle system. */
   @JsonDeserialize(
       using = ShuttleSystemV2026R0StateField.ShuttleSystemV2026R0StateFieldDeserializer.class)
   @JsonSerialize(

@@ -12,14 +12,14 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * A standard representation of a shuttle job. A shuttle job describes a migration of content from a
+ * A standard representation of a Shuttle job. A Shuttle job describes a migration of content from a
  * source system into Box, including its current state, mapping-preparation state, and mapping
  * configuration.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobV2026R0 extends SerializableObject {
 
-  /** The unique identifier for the shuttle job. */
+  /** The unique identifier for the Shuttle job. */
   protected final String id;
 
   /** The value will always be `shuttle_job`. */
@@ -27,13 +27,13 @@ public class ShuttleJobV2026R0 extends SerializableObject {
   @JsonSerialize(using = ShuttleJobV2026R0TypeField.ShuttleJobV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttleJobV2026R0TypeField> type;
 
-  /** The human-readable name of the shuttle job. */
+  /** The human-readable name of the Shuttle job. */
   protected final String name;
 
-  /** An optional free-form comment describing the shuttle job. */
+  /** An optional free-form comment describing the Shuttle job. */
   @Nullable protected String comment;
 
-  /** The type of work the shuttle job performs. */
+  /** The type of work the Shuttle job performs. */
   @JsonDeserialize(
       using = ShuttleJobV2026R0JobTypeField.ShuttleJobV2026R0JobTypeFieldDeserializer.class)
   @JsonSerialize(
@@ -42,7 +42,7 @@ public class ShuttleJobV2026R0 extends SerializableObject {
   protected final EnumWrapper<ShuttleJobV2026R0JobTypeField> jobType;
 
   /**
-   * The current state of the shuttle job. This is an open string whose set of values is expected to
+   * The current state of the Shuttle job. This is an open string whose set of values is expected to
    * grow; the currently documented values include `created`, `started`, `stopped`, `completed`,
    * `failed`, `invalid`, and `unknown`. Clients should treat any value they do not recognize as
    * `unknown`.
@@ -65,7 +65,7 @@ public class ShuttleJobV2026R0 extends SerializableObject {
   @JsonProperty("mapping_state")
   protected final String mappingState;
 
-  /** The source system the shuttle job migrates content from. */
+  /** The source system the Shuttle job migrates content from. */
   @JsonProperty("source_system")
   protected final ShuttleJobV2026R0SourceSystemField sourceSystem;
 
@@ -76,10 +76,10 @@ public class ShuttleJobV2026R0 extends SerializableObject {
   @JsonProperty("account_mapping")
   protected ShuttleJobV2026R0AccountMappingField accountMapping;
 
-  /** A list of free-form tags associated with the shuttle job. */
+  /** A list of free-form tags associated with the Shuttle job. */
   protected List<String> tags;
 
-  /** The tunable settings that control how the shuttle job runs. */
+  /** The tunable settings that control how the Shuttle job runs. */
   protected ShuttleJobV2026R0SettingsField settings;
 
   public ShuttleJobV2026R0(

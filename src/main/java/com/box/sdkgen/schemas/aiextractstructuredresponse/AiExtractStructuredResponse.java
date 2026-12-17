@@ -30,7 +30,8 @@ public class AiExtractStructuredResponse extends SerializableObject {
 
   /**
    * The confidence score levels and numeric values for each extracted field as a JSON dictionary.
-   * This can be empty if no field could be extracted.
+   * This can be empty if no field could be extracted. Confidence scores are supported only for
+   * Gemini models.
    */
   @JsonProperty("confidence_score")
   protected Map<String, Object> confidenceScore;

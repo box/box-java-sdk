@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
-/** The request body used to start a shuttle job. */
+/** The request body used to start a Shuttle job. */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobStartRequestV2026R0 extends SerializableObject {
 

@@ -2,7 +2,7 @@ package com.box.sdkgen.managers.shuttle;
 
 public class GetShuttleDiscoveredSubjectsV2026R0QueryParams {
 
-  /** The unique identifier of the shuttle job whose discovered subjects to list. */
+  /** The unique identifier of the Shuttle job whose discovered subjects to list. */
   public final String jobId;
 
   /**
