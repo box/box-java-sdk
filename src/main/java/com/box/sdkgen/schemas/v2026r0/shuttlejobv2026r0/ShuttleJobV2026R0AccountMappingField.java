@@ -13,7 +13,7 @@ import java.util.Objects;
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobV2026R0AccountMappingField extends SerializableObject {
 
-  /** Whether account mapping is enabled for the shuttle job. */
+  /** Whether account mapping is enabled for the Shuttle job. */
   @JsonProperty("is_enabled")
   protected final boolean isEnabled;
 

@@ -2,7 +2,7 @@ package com.box.sdkgen.managers.shuttle;
 
 public class GetShuttleMappingErrorsV2026R0QueryParams {
 
-  /** The unique identifier of the shuttle job whose mapping errors to list. */
+  /** The unique identifier of the Shuttle job whose mapping errors to list. */
   public final String jobId;
 
   /**

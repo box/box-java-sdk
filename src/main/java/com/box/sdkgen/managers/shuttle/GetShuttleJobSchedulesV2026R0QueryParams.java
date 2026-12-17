@@ -2,7 +2,7 @@ package com.box.sdkgen.managers.shuttle;
 
 public class GetShuttleJobSchedulesV2026R0QueryParams {
 
-  /** The unique identifier of the shuttle job whose schedules to list. */
+  /** The unique identifier of the Shuttle job whose schedules to list. */
   public final String jobId;
 
   /**
