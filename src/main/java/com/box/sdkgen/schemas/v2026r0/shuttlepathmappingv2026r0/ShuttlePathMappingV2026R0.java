@@ -13,13 +13,13 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
 /**
- * A standard representation of a shuttle path mapping. A path mapping connects a source location on
+ * A standard representation of a Shuttle path mapping. A path mapping connects a source location on
  * the migrated system to a destination in Box, or marks the source path as skipped.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttlePathMappingV2026R0 extends SerializableObject {
 
-  /** The unique identifier for the shuttle path mapping. */
+  /** The unique identifier for the Shuttle path mapping. */
   protected final String id;
 
   /** The value will always be `shuttle_path_mapping`. */
@@ -30,7 +30,7 @@ public class ShuttlePathMappingV2026R0 extends SerializableObject {
       using = ShuttlePathMappingV2026R0TypeField.ShuttlePathMappingV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttlePathMappingV2026R0TypeField> type;
 
-  /** The unique identifier of the shuttle job this mapping belongs to. */
+  /** The unique identifier of the Shuttle job this mapping belongs to. */
   @JsonProperty("job_id")
   protected final String jobId;
 

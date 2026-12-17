@@ -10,17 +10,17 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
 /**
- * The request body for creating a shuttle system. Only Windows agent systems can be created through
+ * The request body for creating a Shuttle system. Only Windows agent systems can be created through
  * the public API, so `system_type` must be `windows`.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleSystemCreateRequestV2026R0 extends SerializableObject {
 
-  /** The display name for the new shuttle system. */
+  /** The display name for the new Shuttle system. */
   protected final String name;
 
   /**
-   * The public system type identifier for the new shuttle system. Only `windows` is currently
+   * The public system type identifier for the new Shuttle system. Only `windows` is currently
    * supported through the public API.
    */
   @JsonDeserialize(

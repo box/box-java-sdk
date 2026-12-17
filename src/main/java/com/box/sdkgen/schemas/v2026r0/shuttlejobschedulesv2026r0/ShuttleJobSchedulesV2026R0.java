@@ -9,11 +9,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 import java.util.Objects;
 
-/** A paginated list of shuttle job schedules. */
+/** A paginated list of Shuttle job schedules. */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobSchedulesV2026R0 extends SerializableObject {
 
-  /** A list of shuttle job schedules. */
+  /** A list of Shuttle job schedules. */
   protected final List<ShuttleJobScheduleV2026R0> entries;
 
   /**

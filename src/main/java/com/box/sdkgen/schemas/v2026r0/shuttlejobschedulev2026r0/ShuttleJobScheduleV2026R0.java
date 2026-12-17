@@ -16,13 +16,13 @@ import java.time.OffsetDateTime;
 import java.util.Objects;
 
 /**
- * A schedule that starts runs of a shuttle job. A schedule is either time-based or triggered by
+ * A schedule that starts runs of a Shuttle job. A schedule is either time-based or triggered by
  * another job's run. Schedules cannot start a run in `scan` mode.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobScheduleV2026R0 extends SerializableObject {
 
-  /** The unique identifier for the shuttle job schedule. */
+  /** The unique identifier for the Shuttle job schedule. */
   protected final String id;
 
   /** The value will always be `shuttle_job_schedule`. */
@@ -33,7 +33,7 @@ public class ShuttleJobScheduleV2026R0 extends SerializableObject {
       using = ShuttleJobScheduleV2026R0TypeField.ShuttleJobScheduleV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttleJobScheduleV2026R0TypeField> type;
 
-  /** The unique identifier of the shuttle job this schedule belongs to. */
+  /** The unique identifier of the Shuttle job this schedule belongs to. */
   @JsonProperty("job_id")
   protected final String jobId;
 
