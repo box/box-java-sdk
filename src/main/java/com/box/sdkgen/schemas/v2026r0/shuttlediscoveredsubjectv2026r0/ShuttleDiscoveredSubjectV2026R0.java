@@ -31,7 +31,7 @@ public class ShuttleDiscoveredSubjectV2026R0 extends SerializableObject {
               .ShuttleDiscoveredSubjectV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttleDiscoveredSubjectV2026R0TypeField> type;
 
-  /** The unique identifier of the shuttle job this subject belongs to. */
+  /** The unique identifier of the Shuttle job this subject belongs to. */
   @JsonProperty("job_id")
   protected final String jobId;
 

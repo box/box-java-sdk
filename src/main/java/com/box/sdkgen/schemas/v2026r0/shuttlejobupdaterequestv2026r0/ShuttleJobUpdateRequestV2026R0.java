@@ -9,19 +9,19 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * The request body used to update an existing shuttle job. Only the fields supplied in the request
+ * The request body used to update an existing Shuttle job. Only the fields supplied in the request
  * body are changed.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobUpdateRequestV2026R0 extends SerializableObject {
 
-  /** The human-readable name of the shuttle job. */
+  /** The human-readable name of the Shuttle job. */
   protected String name;
 
-  /** An optional free-form comment describing the shuttle job. */
+  /** An optional free-form comment describing the Shuttle job. */
   @Nullable protected String comment;
 
-  /** A list of free-form tags associated with the shuttle job. */
+  /** A list of free-form tags associated with the Shuttle job. */
   protected List<String> tags;
 
   /**
@@ -31,7 +31,7 @@ public class ShuttleJobUpdateRequestV2026R0 extends SerializableObject {
   @JsonProperty("account_mapping")
   protected ShuttleJobUpdateRequestV2026R0AccountMappingField accountMapping;
 
-  /** The tunable settings that control how the shuttle job runs. */
+  /** The tunable settings that control how the Shuttle job runs. */
   protected ShuttleJobUpdateRequestV2026R0SettingsField settings;
 
   public ShuttleJobUpdateRequestV2026R0() {

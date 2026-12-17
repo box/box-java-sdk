@@ -14,7 +14,7 @@ import java.util.Objects;
 public class ShuttleJobCreateRequestV2026R0AccountMappingField extends SerializableObject {
 
   /**
-   * Whether account mapping is enabled for the shuttle job. Defaults to `false` when
+   * Whether account mapping is enabled for the Shuttle job. Defaults to `false` when
    * `account_mapping` is omitted on create.
    */
   @JsonProperty("is_enabled")

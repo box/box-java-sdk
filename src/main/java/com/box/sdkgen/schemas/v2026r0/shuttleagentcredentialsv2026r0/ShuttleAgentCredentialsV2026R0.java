@@ -10,7 +10,7 @@ import java.time.OffsetDateTime;
 import java.util.Objects;
 
 /**
- * The installation credentials issued for a Windows shuttle system. The registration token is
+ * The installation credentials issued for a Windows Shuttle system. The registration token is
  * pasted into the Windows agent installer to register the agent with its system.
  */
 @JsonFilter("nullablePropertyFilter")
