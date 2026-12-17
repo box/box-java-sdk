@@ -4,7 +4,7 @@ import com.box.sdkgen.serialization.json.EnumWrapper;
 
 public class GetShuttlePathEntriesV2026R0QueryParams {
 
-  /** The unique identifier of the shuttle job whose path entries to list. */
+  /** The unique identifier of the Shuttle job whose path entries to list. */
   public final String jobId;
 
   /** The side of the migration to browse. */

@@ -15,13 +15,13 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * A historical instance of a shuttle job run. A run is created each time a job is started. Run IDs
+ * A historical instance of a Shuttle job run. A run is created each time a job is started. Run IDs
  * have the form `{job_id}:{run_number}`.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleRunV2026R0 extends SerializableObject {
 
-  /** The unique identifier for the shuttle run, in the form `{job_id}:{run_number}`. */
+  /** The unique identifier for the Shuttle run, in the form `{job_id}:{run_number}`. */
   protected final String id;
 
   /** The value will always be `shuttle_run`. */
@@ -29,7 +29,7 @@ public class ShuttleRunV2026R0 extends SerializableObject {
   @JsonSerialize(using = ShuttleRunV2026R0TypeField.ShuttleRunV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttleRunV2026R0TypeField> type;
 
-  /** The unique identifier of the shuttle job this run belongs to. */
+  /** The unique identifier of the Shuttle job this run belongs to. */
   @JsonProperty("job_id")
   protected final String jobId;
 
@@ -42,7 +42,7 @@ public class ShuttleRunV2026R0 extends SerializableObject {
   protected final String runMode;
 
   /**
-   * The current state of the shuttle run. This is an open string whose set of values is expected to
+   * The current state of the Shuttle run. This is an open string whose set of values is expected to
    * grow; the currently documented values include `running`, `stopping`, `completed`,
    * `completed_with_errors`, `stopped`, `failed`, `timed_out`, and `unknown`. Clients should treat
    * any value they do not recognize as `unknown`.

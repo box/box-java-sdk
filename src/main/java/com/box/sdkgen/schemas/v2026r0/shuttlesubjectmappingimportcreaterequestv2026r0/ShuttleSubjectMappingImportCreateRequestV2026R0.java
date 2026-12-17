@@ -6,13 +6,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * The request body used to import a shuttle job's subject mappings from a spreadsheet already
+ * The request body used to import a Shuttle job's subject mappings from a spreadsheet already
  * stored in Box.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleSubjectMappingImportCreateRequestV2026R0 extends SerializableObject {
 
-  /** The unique identifier of the shuttle job whose subject mappings are replaced. */
+  /** The unique identifier of the Shuttle job whose subject mappings are replaced. */
   @JsonProperty("job_id")
   protected final String jobId;
 

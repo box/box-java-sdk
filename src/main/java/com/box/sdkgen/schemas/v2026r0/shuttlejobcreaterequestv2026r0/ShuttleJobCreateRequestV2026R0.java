@@ -10,14 +10,14 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.List;
 import java.util.Objects;
 
-/** The request body used to create a new shuttle job. */
+/** The request body used to create a new Shuttle job. */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobCreateRequestV2026R0 extends SerializableObject {
 
-  /** The human-readable name of the shuttle job. */
+  /** The human-readable name of the Shuttle job. */
   protected final String name;
 
-  /** The type of work the shuttle job performs. */
+  /** The type of work the Shuttle job performs. */
   @JsonDeserialize(
       using =
           ShuttleJobCreateRequestV2026R0JobTypeField
@@ -33,10 +33,10 @@ public class ShuttleJobCreateRequestV2026R0 extends SerializableObject {
   @JsonProperty("source_system_id")
   protected final String sourceSystemId;
 
-  /** An optional free-form comment describing the shuttle job. */
+  /** An optional free-form comment describing the Shuttle job. */
   protected String comment;
 
-  /** A list of free-form tags associated with the shuttle job. */
+  /** A list of free-form tags associated with the Shuttle job. */
   protected List<String> tags;
 
   /**
@@ -47,7 +47,7 @@ public class ShuttleJobCreateRequestV2026R0 extends SerializableObject {
   @JsonProperty("account_mapping")
   protected ShuttleJobCreateRequestV2026R0AccountMappingField accountMapping;
 
-  /** The tunable settings that control how the shuttle job runs. */
+  /** The tunable settings that control how the Shuttle job runs. */
   protected ShuttleJobCreateRequestV2026R0SettingsField settings;
 
   public ShuttleJobCreateRequestV2026R0(
