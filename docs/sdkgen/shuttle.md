@@ -1,49 +1,49 @@
 # ShuttleManager
 
 
-- [List shuttle systems](#list-shuttle-systems)
-- [Create shuttle system](#create-shuttle-system)
-- [Get shuttle system by ID](#get-shuttle-system-by-id)
-- [Update shuttle system](#update-shuttle-system)
-- [Delete shuttle system](#delete-shuttle-system)
+- [List Shuttle systems](#list-shuttle-systems)
+- [Create Shuttle system](#create-shuttle-system)
+- [Get Shuttle system by ID](#get-shuttle-system-by-id)
+- [Update Shuttle system](#update-shuttle-system)
+- [Delete Shuttle system](#delete-shuttle-system)
 - [Issue registration token for Windows system](#issue-registration-token-for-windows-system)
-- [List shuttle jobs](#list-shuttle-jobs)
-- [Create shuttle job](#create-shuttle-job)
-- [Get shuttle job by ID](#get-shuttle-job-by-id)
-- [Update shuttle job](#update-shuttle-job)
-- [Delete shuttle job](#delete-shuttle-job)
-- [Start shuttle job](#start-shuttle-job)
-- [Stop shuttle job](#stop-shuttle-job)
+- [List Shuttle jobs](#list-shuttle-jobs)
+- [Create Shuttle job](#create-shuttle-job)
+- [Get Shuttle job by ID](#get-shuttle-job-by-id)
+- [Update Shuttle job](#update-shuttle-job)
+- [Delete Shuttle job](#delete-shuttle-job)
+- [Start Shuttle job](#start-shuttle-job)
+- [Stop Shuttle job](#stop-shuttle-job)
 - [Prepare migration](#prepare-migration)
-- [List shuttle runs](#list-shuttle-runs)
-- [Get shuttle run by ID](#get-shuttle-run-by-id)
-- [List shuttle job schedules](#list-shuttle-job-schedules)
-- [Create shuttle job schedule](#create-shuttle-job-schedule)
-- [Get shuttle job schedule](#get-shuttle-job-schedule)
-- [Update shuttle job schedule](#update-shuttle-job-schedule)
-- [Delete shuttle job schedule](#delete-shuttle-job-schedule)
-- [List shuttle path mappings](#list-shuttle-path-mappings)
-- [Create shuttle path mapping](#create-shuttle-path-mapping)
-- [Get shuttle path mapping by ID](#get-shuttle-path-mapping-by-id)
-- [Update shuttle path mapping](#update-shuttle-path-mapping)
-- [Delete shuttle path mapping](#delete-shuttle-path-mapping)
-- [Create shuttle path mapping import](#create-shuttle-path-mapping-import)
-- [Create shuttle subject mapping import](#create-shuttle-subject-mapping-import)
-- [List shuttle subject mappings](#list-shuttle-subject-mappings)
-- [Create shuttle subject mapping](#create-shuttle-subject-mapping)
-- [Get shuttle subject mapping by ID](#get-shuttle-subject-mapping-by-id)
-- [Update shuttle subject mapping](#update-shuttle-subject-mapping)
-- [Delete shuttle subject mapping](#delete-shuttle-subject-mapping)
-- [List shuttle discovered subjects](#list-shuttle-discovered-subjects)
-- [List shuttle path entries](#list-shuttle-path-entries)
-- [List shuttle mapping errors](#list-shuttle-mapping-errors)
-- [List shuttle reports](#list-shuttle-reports)
-- [Create shuttle report](#create-shuttle-report)
-- [Get shuttle report by ID](#get-shuttle-report-by-id)
+- [List Shuttle runs](#list-shuttle-runs)
+- [Get Shuttle run by ID](#get-shuttle-run-by-id)
+- [List Shuttle job schedules](#list-shuttle-job-schedules)
+- [Create Shuttle job schedule](#create-shuttle-job-schedule)
+- [Get Shuttle job schedule](#get-shuttle-job-schedule)
+- [Update Shuttle job schedule](#update-shuttle-job-schedule)
+- [Delete Shuttle job schedule](#delete-shuttle-job-schedule)
+- [List Shuttle path mappings](#list-shuttle-path-mappings)
+- [Create Shuttle path mapping](#create-shuttle-path-mapping)
+- [Get Shuttle path mapping by ID](#get-shuttle-path-mapping-by-id)
+- [Update Shuttle path mapping](#update-shuttle-path-mapping)
+- [Delete Shuttle path mapping](#delete-shuttle-path-mapping)
+- [Create Shuttle path mapping import](#create-shuttle-path-mapping-import)
+- [Create Shuttle subject mapping import](#create-shuttle-subject-mapping-import)
+- [List Shuttle subject mappings](#list-shuttle-subject-mappings)
+- [Create Shuttle subject mapping](#create-shuttle-subject-mapping)
+- [Get Shuttle subject mapping by ID](#get-shuttle-subject-mapping-by-id)
+- [Update Shuttle subject mapping](#update-shuttle-subject-mapping)
+- [Delete Shuttle subject mapping](#delete-shuttle-subject-mapping)
+- [List Shuttle discovered subjects](#list-shuttle-discovered-subjects)
+- [List Shuttle path entries](#list-shuttle-path-entries)
+- [List Shuttle mapping errors](#list-shuttle-mapping-errors)
+- [List Shuttle reports](#list-shuttle-reports)
+- [Create Shuttle report](#create-shuttle-report)
+- [Get Shuttle report by ID](#get-shuttle-report-by-id)
 
-## List shuttle systems
+## List Shuttle systems
 
-Returns a paginated list of shuttle systems accessible to the
+Returns a paginated list of Shuttle systems accessible to the
 authenticated user.
 
 This operation is performed by calling function `getShuttleSystemsV2026R0`.
@@ -68,12 +68,12 @@ client.getShuttle().getShuttleSystemsV2026R0()
 
 This function returns a value of type `ShuttleSystemsV2026R0`.
 
-Returns a paginated list of shuttle systems.
+Returns a paginated list of Shuttle systems.
 
 
-## Create shuttle system
+## Create Shuttle system
 
-Creates a new shuttle system. Only Windows agent systems can be created
+Creates a new Shuttle system. Only Windows agent systems can be created
 through the public API; other system types must be configured through the
 Shuttle application.
 
@@ -99,12 +99,12 @@ client.getShuttle().createShuttleSystemV2026R0(new ShuttleSystemCreateRequestV20
 
 This function returns a value of type `ShuttleSystemV2026R0`.
 
-Returns the newly created shuttle system.
+Returns the newly created Shuttle system.
 
 
-## Get shuttle system by ID
+## Get Shuttle system by ID
 
-Returns details for a single shuttle system identified by its ID,
+Returns details for a single Shuttle system identified by its ID,
 including its type and connection state.
 
 This operation is performed by calling function `getShuttleSystemByIdV2026R0`.
@@ -120,7 +120,7 @@ client.getShuttle().getShuttleSystemByIdV2026R0(createdSystem.getId())
 ### Arguments
 
 - shuttleSystemId `String`
-  - The unique identifier for the shuttle system. Example: "6a315c0754833bfc5df067bf"
+  - The unique identifier for the Shuttle system. Example: "6a315c0754833bfc5df067bf"
 - headers `GetShuttleSystemByIdV2026R0Headers`
   - Headers of getShuttleSystemByIdV2026R0 method
 
@@ -129,12 +129,12 @@ client.getShuttle().getShuttleSystemByIdV2026R0(createdSystem.getId())
 
 This function returns a value of type `ShuttleSystemV2026R0`.
 
-Returns the shuttle system.
+Returns the Shuttle system.
 
 
-## Update shuttle system
+## Update Shuttle system
 
-Updates the mutable properties of an existing shuttle system identified by
+Updates the mutable properties of an existing Shuttle system identified by
 its ID. Only the fields supplied in the request body are changed.
 
 This operation is performed by calling function `updateShuttleSystemByIdV2026R0`.
@@ -150,7 +150,7 @@ client.getShuttle().updateShuttleSystemByIdV2026R0(createdSystem.getId(), new Sh
 ### Arguments
 
 - shuttleSystemId `String`
-  - The unique identifier for the shuttle system. Example: "6a315c0754833bfc5df067bf"
+  - The unique identifier for the Shuttle system. Example: "6a315c0754833bfc5df067bf"
 - requestBody `ShuttleSystemUpdateRequestV2026R0`
   - Request body of updateShuttleSystemByIdV2026R0 method
 - headers `UpdateShuttleSystemByIdV2026R0Headers`
@@ -161,12 +161,12 @@ client.getShuttle().updateShuttleSystemByIdV2026R0(createdSystem.getId(), new Sh
 
 This function returns a value of type `ShuttleSystemV2026R0`.
 
-Returns the updated shuttle system.
+Returns the updated Shuttle system.
 
 
-## Delete shuttle system
+## Delete Shuttle system
 
-Permanently deletes the shuttle system identified by its ID. This does not
+Permanently deletes the Shuttle system identified by its ID. This does not
 affect content that has already been migrated.
 
 This operation is performed by calling function `deleteShuttleSystemByIdV2026R0`.
@@ -182,7 +182,7 @@ client.getShuttle().deleteShuttleSystemByIdV2026R0(createdSystem.getId())
 ### Arguments
 
 - shuttleSystemId `String`
-  - The unique identifier for the shuttle system. Example: "6a315c0754833bfc5df067bf"
+  - The unique identifier for the Shuttle system. Example: "6a315c0754833bfc5df067bf"
 - headers `DeleteShuttleSystemByIdV2026R0Headers`
   - Headers of deleteShuttleSystemByIdV2026R0 method
 
@@ -191,13 +191,13 @@ client.getShuttle().deleteShuttleSystemByIdV2026R0(createdSystem.getId())
 
 This function returns a value of type `void`.
 
-Returns an empty response when the shuttle system was successfully
+Returns an empty response when the Shuttle system was successfully
 deleted.
 
 
 ## Issue registration token for Windows system
 
-Issues a new installation token for the Windows shuttle system identified
+Issues a new installation token for the Windows Shuttle system identified
 by its ID. Paste the returned token into the Windows agent installer to
 register the agent with this system.
 
@@ -214,7 +214,7 @@ client.getShuttle().createShuttleSystemIssueRegistrationTokenV2026R0(createdSyst
 ### Arguments
 
 - shuttleSystemId `String`
-  - The unique identifier for the shuttle system. Example: "6a315c0754833bfc5df067bf"
+  - The unique identifier for the Shuttle system. Example: "6a315c0754833bfc5df067bf"
 - headers `CreateShuttleSystemIssueRegistrationTokenV2026R0Headers`
   - Headers of createShuttleSystemIssueRegistrationTokenV2026R0 method
 
@@ -226,9 +226,9 @@ This function returns a value of type `ShuttleAgentCredentialsV2026R0`.
 Returns the agent installation credentials for the Windows system.
 
 
-## List shuttle jobs
+## List Shuttle jobs
 
-Returns a paginated list of shuttle jobs accessible to the authenticated
+Returns a paginated list of Shuttle jobs accessible to the authenticated
 user.
 
 This operation is performed by calling function `getShuttleJobsV2026R0`.
@@ -253,12 +253,12 @@ client.getShuttle().getShuttleJobsV2026R0()
 
 This function returns a value of type `ShuttleJobsV2026R0`.
 
-Returns a paginated list of shuttle jobs.
+Returns a paginated list of Shuttle jobs.
 
 
-## Create shuttle job
+## Create Shuttle job
 
-Creates a new shuttle job that describes a migration from the given source
+Creates a new Shuttle job that describes a migration from the given source
 system into Box.
 
 This operation is performed by calling function `createShuttleJobV2026R0`.
@@ -283,12 +283,12 @@ client.getShuttle().createShuttleJobV2026R0(new ShuttleJobCreateRequestV2026R0(g
 
 This function returns a value of type `ShuttleJobV2026R0`.
 
-Returns the newly created shuttle job.
+Returns the newly created Shuttle job.
 
 
-## Get shuttle job by ID
+## Get Shuttle job by ID
 
-Returns details for a single shuttle job identified by its ID, including
+Returns details for a single Shuttle job identified by its ID, including
 its current state, mapping-preparation state, and configured source system.
 
 This operation is performed by calling function `getShuttleJobByIdV2026R0`.
@@ -304,7 +304,7 @@ client.getShuttle().getShuttleJobByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttleJobId `String`
-  - The unique identifier for the shuttle job. Example: "6a3ba68e810d9156194530a1"
+  - The unique identifier for the Shuttle job. Example: "6a3ba68e810d9156194530a1"
 - headers `GetShuttleJobByIdV2026R0Headers`
   - Headers of getShuttleJobByIdV2026R0 method
 
@@ -313,12 +313,12 @@ client.getShuttle().getShuttleJobByIdV2026R0(resourceId)
 
 This function returns a value of type `ShuttleJobV2026R0`.
 
-Returns the shuttle job.
+Returns the Shuttle job.
 
 
-## Update shuttle job
+## Update Shuttle job
 
-Updates the mutable properties of an existing shuttle job identified by its
+Updates the mutable properties of an existing Shuttle job identified by its
 ID. Only the fields supplied in the request body are changed.
 
 This operation is performed by calling function `updateShuttleJobByIdV2026R0`.
@@ -334,7 +334,7 @@ client.getShuttle().updateShuttleJobByIdV2026R0(resourceId, new ShuttleJobUpdate
 ### Arguments
 
 - shuttleJobId `String`
-  - The unique identifier for the shuttle job. Example: "6a3ba68e810d9156194530a1"
+  - The unique identifier for the Shuttle job. Example: "6a3ba68e810d9156194530a1"
 - requestBody `ShuttleJobUpdateRequestV2026R0`
   - Request body of updateShuttleJobByIdV2026R0 method
 - headers `UpdateShuttleJobByIdV2026R0Headers`
@@ -345,12 +345,12 @@ client.getShuttle().updateShuttleJobByIdV2026R0(resourceId, new ShuttleJobUpdate
 
 This function returns a value of type `ShuttleJobV2026R0`.
 
-Returns the updated shuttle job.
+Returns the updated Shuttle job.
 
 
-## Delete shuttle job
+## Delete Shuttle job
 
-Permanently deletes the shuttle job identified by its ID. This does not
+Permanently deletes the Shuttle job identified by its ID. This does not
 affect content that has already been migrated.
 
 This operation is performed by calling function `deleteShuttleJobByIdV2026R0`.
@@ -366,7 +366,7 @@ client.getShuttle().deleteShuttleJobByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttleJobId `String`
-  - The unique identifier for the shuttle job. Example: "6a3ba68e810d9156194530a1"
+  - The unique identifier for the Shuttle job. Example: "6a3ba68e810d9156194530a1"
 - headers `DeleteShuttleJobByIdV2026R0Headers`
   - Headers of deleteShuttleJobByIdV2026R0 method
 
@@ -375,10 +375,10 @@ client.getShuttle().deleteShuttleJobByIdV2026R0(resourceId)
 
 This function returns a value of type `void`.
 
-Returns an empty response when the shuttle job was successfully deleted.
+Returns an empty response when the Shuttle job was successfully deleted.
 
 
-## Start shuttle job
+## Start Shuttle job
 
 Starts the job in the given mode. When no body is provided the job runs in
 simulation mode.
@@ -396,7 +396,7 @@ client.getShuttle().createShuttleJobStartV2026R0(resourceId)
 ### Arguments
 
 - shuttleJobId `String`
-  - The unique identifier for the shuttle job. Example: "6a3ba68e810d9156194530a1"
+  - The unique identifier for the Shuttle job. Example: "6a3ba68e810d9156194530a1"
 - requestBody `ShuttleJobStartRequestV2026R0`
   - Request body of createShuttleJobStartV2026R0 method
 - headers `CreateShuttleJobStartV2026R0Headers`
@@ -407,12 +407,12 @@ client.getShuttle().createShuttleJobStartV2026R0(resourceId)
 
 This function returns a value of type `void`.
 
-The shuttle job was accepted and is being started.
+The Shuttle job was accepted and is being started.
 
 
-## Stop shuttle job
+## Stop Shuttle job
 
-Stops a running shuttle job identified by its ID. Any work already in
+Stops a running Shuttle job identified by its ID. Any work already in
 progress is allowed to finish before the job transitions to a stopped
 state.
 
@@ -429,7 +429,7 @@ client.getShuttle().createShuttleJobStopV2026R0(resourceId)
 ### Arguments
 
 - shuttleJobId `String`
-  - The unique identifier for the shuttle job. Example: "6a3ba68e810d9156194530a1"
+  - The unique identifier for the Shuttle job. Example: "6a3ba68e810d9156194530a1"
 - headers `CreateShuttleJobStopV2026R0Headers`
   - Headers of createShuttleJobStopV2026R0 method
 
@@ -438,7 +438,7 @@ client.getShuttle().createShuttleJobStopV2026R0(resourceId)
 
 This function returns a value of type `void`.
 
-The shuttle job was accepted and is being stopped.
+The Shuttle job was accepted and is being stopped.
 
 
 ## Prepare migration
@@ -459,7 +459,7 @@ client.getShuttle().createShuttleJobPrepareMigrationV2026R0(resourceId)
 ### Arguments
 
 - shuttleJobId `String`
-  - The unique identifier for the shuttle job. Example: "6a3ba68e810d9156194530a1"
+  - The unique identifier for the Shuttle job. Example: "6a3ba68e810d9156194530a1"
 - headers `CreateShuttleJobPrepareMigrationV2026R0Headers`
   - Headers of createShuttleJobPrepareMigrationV2026R0 method
 
@@ -471,9 +471,9 @@ This function returns a value of type `void`.
 The migration preparation was accepted and is being processed.
 
 
-## List shuttle runs
+## List Shuttle runs
 
-Returns a paginated list of runs for the shuttle job identified by
+Returns a paginated list of runs for the Shuttle job identified by
 `job_id`.
 
 This operation is performed by calling function `getShuttleRunsV2026R0`.
@@ -498,12 +498,12 @@ client.getShuttle().getShuttleRunsV2026R0(new GetShuttleRunsV2026R0QueryParams(r
 
 This function returns a value of type `ShuttleRunsV2026R0`.
 
-Returns a paginated list of shuttle runs.
+Returns a paginated list of Shuttle runs.
 
 
-## Get shuttle run by ID
+## Get Shuttle run by ID
 
-Returns details for a single shuttle run identified by its ID, including
+Returns details for a single Shuttle run identified by its ID, including
 its mode, state, timing, and transfer statistics.
 
 This operation is performed by calling function `getShuttleRunByIdV2026R0`.
@@ -519,7 +519,7 @@ client.getShuttle().getShuttleRunByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttleRunId `String`
-  - The unique identifier for the shuttle run, in the form `{job_id}:{run_number}`. Example: "6a3ba68e810d9156194530a1:42"
+  - The unique identifier for the Shuttle run, in the form `{job_id}:{run_number}`. Example: "6a3ba68e810d9156194530a1:42"
 - headers `GetShuttleRunByIdV2026R0Headers`
   - Headers of getShuttleRunByIdV2026R0 method
 
@@ -528,12 +528,12 @@ client.getShuttle().getShuttleRunByIdV2026R0(resourceId)
 
 This function returns a value of type `ShuttleRunV2026R0`.
 
-Returns the shuttle run.
+Returns the Shuttle run.
 
 
-## List shuttle job schedules
+## List Shuttle job schedules
 
-Returns a paginated list of schedules for the shuttle job identified by
+Returns a paginated list of schedules for the Shuttle job identified by
 `job_id`.
 
 This operation is performed by calling function `getShuttleJobSchedulesV2026R0`.
@@ -558,12 +558,12 @@ client.getShuttle().getShuttleJobSchedulesV2026R0(new GetShuttleJobSchedulesV202
 
 This function returns a value of type `ShuttleJobSchedulesV2026R0`.
 
-Returns a paginated list of shuttle job schedules.
+Returns a paginated list of Shuttle job schedules.
 
 
-## Create shuttle job schedule
+## Create Shuttle job schedule
 
-Creates a schedule that starts runs of the shuttle job identified by
+Creates a schedule that starts runs of the Shuttle job identified by
 `job_id`. The schedule starts a run either at a wall-clock time or after
 another job's run meets a condition. Schedules cannot start a run in
 `scan` mode.
@@ -590,12 +590,12 @@ client.getShuttle().createShuttleJobScheduleV2026R0(new ShuttleJobScheduleCreate
 
 This function returns a value of type `ShuttleJobScheduleV2026R0`.
 
-Returns the newly created shuttle job schedule.
+Returns the newly created Shuttle job schedule.
 
 
-## Get shuttle job schedule
+## Get Shuttle job schedule
 
-Retrieves the shuttle job schedule identified by its ID.
+Retrieves the Shuttle job schedule identified by its ID.
 
 This operation is performed by calling function `getShuttleJobScheduleByIdV2026R0`.
 
@@ -610,7 +610,7 @@ client.getShuttle().getShuttleJobScheduleByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttleJobScheduleId `String`
-  - The unique identifier for the shuttle job schedule. Example: "7c1ba68e810d9156194530b2"
+  - The unique identifier for the Shuttle job schedule. Example: "7c1ba68e810d9156194530b2"
 - headers `GetShuttleJobScheduleByIdV2026R0Headers`
   - Headers of getShuttleJobScheduleByIdV2026R0 method
 
@@ -619,12 +619,12 @@ client.getShuttle().getShuttleJobScheduleByIdV2026R0(resourceId)
 
 This function returns a value of type `ShuttleJobScheduleV2026R0`.
 
-Returns the shuttle job schedule.
+Returns the Shuttle job schedule.
 
 
-## Update shuttle job schedule
+## Update Shuttle job schedule
 
-Updates the mutable properties of an existing shuttle job schedule
+Updates the mutable properties of an existing Shuttle job schedule
 identified by its ID. Only the fields supplied in the request body are
 changed. The owning job cannot be changed.
 
@@ -641,7 +641,7 @@ client.getShuttle().updateShuttleJobScheduleByIdV2026R0(resourceId, new ShuttleJ
 ### Arguments
 
 - shuttleJobScheduleId `String`
-  - The unique identifier for the shuttle job schedule. Example: "7c1ba68e810d9156194530b2"
+  - The unique identifier for the Shuttle job schedule. Example: "7c1ba68e810d9156194530b2"
 - requestBody `ShuttleJobScheduleUpdateRequestV2026R0`
   - Request body of updateShuttleJobScheduleByIdV2026R0 method
 - headers `UpdateShuttleJobScheduleByIdV2026R0Headers`
@@ -652,12 +652,12 @@ client.getShuttle().updateShuttleJobScheduleByIdV2026R0(resourceId, new ShuttleJ
 
 This function returns a value of type `ShuttleJobScheduleV2026R0`.
 
-Returns the updated shuttle job schedule.
+Returns the updated Shuttle job schedule.
 
 
-## Delete shuttle job schedule
+## Delete Shuttle job schedule
 
-Permanently deletes the shuttle job schedule identified by its ID. This
+Permanently deletes the Shuttle job schedule identified by its ID. This
 does not affect runs that have already started.
 
 This operation is performed by calling function `deleteShuttleJobScheduleByIdV2026R0`.
@@ -673,7 +673,7 @@ client.getShuttle().deleteShuttleJobScheduleByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttleJobScheduleId `String`
-  - The unique identifier for the shuttle job schedule. Example: "7c1ba68e810d9156194530b2"
+  - The unique identifier for the Shuttle job schedule. Example: "7c1ba68e810d9156194530b2"
 - headers `DeleteShuttleJobScheduleByIdV2026R0Headers`
   - Headers of deleteShuttleJobScheduleByIdV2026R0 method
 
@@ -682,13 +682,13 @@ client.getShuttle().deleteShuttleJobScheduleByIdV2026R0(resourceId)
 
 This function returns a value of type `void`.
 
-Returns an empty response when the shuttle job schedule was
+Returns an empty response when the Shuttle job schedule was
 successfully deleted.
 
 
-## List shuttle path mappings
+## List Shuttle path mappings
 
-Returns a paginated list of path mappings for the shuttle job identified
+Returns a paginated list of path mappings for the Shuttle job identified
 by `job_id`.
 
 This operation is performed by calling function `getShuttlePathMappingsV2026R0`.
@@ -713,13 +713,13 @@ client.getShuttle().getShuttlePathMappingsV2026R0(new GetShuttlePathMappingsV202
 
 This function returns a value of type `ShuttlePathMappingsV2026R0`.
 
-Returns a paginated list of shuttle path mappings.
+Returns a paginated list of Shuttle path mappings.
 
 
-## Create shuttle path mapping
+## Create Shuttle path mapping
 
 Creates a path mapping that connects a source location on the migrated
-system to a destination in Box for the given shuttle job.
+system to a destination in Box for the given Shuttle job.
 
 This operation is performed by calling function `createShuttlePathMappingV2026R0`.
 
@@ -743,12 +743,12 @@ client.getShuttle().createShuttlePathMappingV2026R0(new ShuttlePathMappingCreate
 
 This function returns a value of type `ShuttlePathMappingV2026R0`.
 
-Returns the newly created shuttle path mapping.
+Returns the newly created Shuttle path mapping.
 
 
-## Get shuttle path mapping by ID
+## Get Shuttle path mapping by ID
 
-Returns details for a single shuttle path mapping identified by its ID,
+Returns details for a single Shuttle path mapping identified by its ID,
 including the source location and destination, if any.
 
 This operation is performed by calling function `getShuttlePathMappingByIdV2026R0`.
@@ -764,7 +764,7 @@ client.getShuttle().getShuttlePathMappingByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttlePathMappingId `String`
-  - The unique identifier for the shuttle path mapping. Example: "6a3ba7a24ea17bc9461eeacd"
+  - The unique identifier for the Shuttle path mapping. Example: "6a3ba7a24ea17bc9461eeacd"
 - headers `GetShuttlePathMappingByIdV2026R0Headers`
   - Headers of getShuttlePathMappingByIdV2026R0 method
 
@@ -773,12 +773,12 @@ client.getShuttle().getShuttlePathMappingByIdV2026R0(resourceId)
 
 This function returns a value of type `ShuttlePathMappingV2026R0`.
 
-Returns the shuttle path mapping.
+Returns the Shuttle path mapping.
 
 
-## Update shuttle path mapping
+## Update Shuttle path mapping
 
-Updates the mutable properties of an existing shuttle path mapping
+Updates the mutable properties of an existing Shuttle path mapping
 identified by its ID. Only the fields supplied in the request body are
 changed.
 
@@ -795,7 +795,7 @@ client.getShuttle().updateShuttlePathMappingByIdV2026R0(resourceId, new ShuttleP
 ### Arguments
 
 - shuttlePathMappingId `String`
-  - The unique identifier for the shuttle path mapping. Example: "6a3ba7a24ea17bc9461eeacd"
+  - The unique identifier for the Shuttle path mapping. Example: "6a3ba7a24ea17bc9461eeacd"
 - requestBody `ShuttlePathMappingUpdateRequestV2026R0`
   - Request body of updateShuttlePathMappingByIdV2026R0 method
 - headers `UpdateShuttlePathMappingByIdV2026R0Headers`
@@ -806,12 +806,12 @@ client.getShuttle().updateShuttlePathMappingByIdV2026R0(resourceId, new ShuttleP
 
 This function returns a value of type `ShuttlePathMappingV2026R0`.
 
-Returns the updated shuttle path mapping.
+Returns the updated Shuttle path mapping.
 
 
-## Delete shuttle path mapping
+## Delete Shuttle path mapping
 
-Permanently deletes the shuttle path mapping identified by its ID. This
+Permanently deletes the Shuttle path mapping identified by its ID. This
 does not affect content that has already been migrated.
 
 This operation is performed by calling function `deleteShuttlePathMappingByIdV2026R0`.
@@ -827,7 +827,7 @@ client.getShuttle().deleteShuttlePathMappingByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttlePathMappingId `String`
-  - The unique identifier for the shuttle path mapping. Example: "6a3ba7a24ea17bc9461eeacd"
+  - The unique identifier for the Shuttle path mapping. Example: "6a3ba7a24ea17bc9461eeacd"
 - headers `DeleteShuttlePathMappingByIdV2026R0Headers`
   - Headers of deleteShuttlePathMappingByIdV2026R0 method
 
@@ -836,11 +836,11 @@ client.getShuttle().deleteShuttlePathMappingByIdV2026R0(resourceId)
 
 This function returns a value of type `void`.
 
-Returns an empty response when the shuttle path mapping was
+Returns an empty response when the Shuttle path mapping was
 successfully deleted.
 
 
-## Create shuttle path mapping import
+## Create Shuttle path mapping import
 
 Accepts a spreadsheet of path mappings, already stored in Box, and replaces
 the job's path mappings.
@@ -888,7 +888,7 @@ list; a successful import moves on to a later mapping-preparation state
 such as `paths_ready` or `ready`.
 
 
-## Create shuttle subject mapping import
+## Create Shuttle subject mapping import
 
 Accepts a spreadsheet of subject (user and group) mappings, already stored
 in Box, and replaces the job's subject mappings.
@@ -950,9 +950,9 @@ subject-mapping list; a successful import moves on to a later
 mapping-preparation state such as `mapping_complete` or `ready`.
 
 
-## List shuttle subject mappings
+## List Shuttle subject mappings
 
-Returns a paginated list of subject mappings for the shuttle job identified
+Returns a paginated list of subject mappings for the Shuttle job identified
 by `job_id`.
 
 This operation is performed by calling function `getShuttleSubjectMappingsV2026R0`.
@@ -977,13 +977,13 @@ client.getShuttle().getShuttleSubjectMappingsV2026R0(new GetShuttleSubjectMappin
 
 This function returns a value of type `ShuttleSubjectMappingsV2026R0`.
 
-Returns a paginated list of shuttle subject mappings.
+Returns a paginated list of Shuttle subject mappings.
 
 
-## Create shuttle subject mapping
+## Create Shuttle subject mapping
 
 Creates a subject mapping that connects a discovered source subject to a
-Box user or group for the given shuttle job.
+Box user or group for the given Shuttle job.
 
 This operation is performed by calling function `createShuttleSubjectMappingV2026R0`.
 
@@ -1007,12 +1007,12 @@ client.getShuttle().createShuttleSubjectMappingV2026R0(new ShuttleSubjectMapping
 
 This function returns a value of type `ShuttleSubjectMappingV2026R0`.
 
-Returns the newly created shuttle subject mapping.
+Returns the newly created Shuttle subject mapping.
 
 
-## Get shuttle subject mapping by ID
+## Get Shuttle subject mapping by ID
 
-Returns details for a single shuttle subject mapping identified by its ID,
+Returns details for a single Shuttle subject mapping identified by its ID,
 including the source subject and Box target, if any.
 
 This operation is performed by calling function `getShuttleSubjectMappingByIdV2026R0`.
@@ -1028,7 +1028,7 @@ client.getShuttle().getShuttleSubjectMappingByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttleSubjectMappingId `String`
-  - The unique identifier for the shuttle subject mapping. Example: "6a3ba7b12ea17bc9461eeace"
+  - The unique identifier for the Shuttle subject mapping. Example: "6a3ba7b12ea17bc9461eeace"
 - headers `GetShuttleSubjectMappingByIdV2026R0Headers`
   - Headers of getShuttleSubjectMappingByIdV2026R0 method
 
@@ -1037,12 +1037,12 @@ client.getShuttle().getShuttleSubjectMappingByIdV2026R0(resourceId)
 
 This function returns a value of type `ShuttleSubjectMappingV2026R0`.
 
-Returns the shuttle subject mapping.
+Returns the Shuttle subject mapping.
 
 
-## Update shuttle subject mapping
+## Update Shuttle subject mapping
 
-Updates the mutable properties of an existing shuttle subject mapping
+Updates the mutable properties of an existing Shuttle subject mapping
 identified by its ID. Only the fields supplied in the request body are
 changed.
 
@@ -1059,7 +1059,7 @@ client.getShuttle().updateShuttleSubjectMappingByIdV2026R0(resourceId, new Shutt
 ### Arguments
 
 - shuttleSubjectMappingId `String`
-  - The unique identifier for the shuttle subject mapping. Example: "6a3ba7b12ea17bc9461eeace"
+  - The unique identifier for the Shuttle subject mapping. Example: "6a3ba7b12ea17bc9461eeace"
 - requestBody `ShuttleSubjectMappingUpdateRequestV2026R0`
   - Request body of updateShuttleSubjectMappingByIdV2026R0 method
 - headers `UpdateShuttleSubjectMappingByIdV2026R0Headers`
@@ -1070,12 +1070,12 @@ client.getShuttle().updateShuttleSubjectMappingByIdV2026R0(resourceId, new Shutt
 
 This function returns a value of type `ShuttleSubjectMappingV2026R0`.
 
-Returns the updated shuttle subject mapping.
+Returns the updated Shuttle subject mapping.
 
 
-## Delete shuttle subject mapping
+## Delete Shuttle subject mapping
 
-Permanently deletes the shuttle subject mapping identified by its ID.
+Permanently deletes the Shuttle subject mapping identified by its ID.
 
 This operation is performed by calling function `deleteShuttleSubjectMappingByIdV2026R0`.
 
@@ -1090,7 +1090,7 @@ client.getShuttle().deleteShuttleSubjectMappingByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttleSubjectMappingId `String`
-  - The unique identifier for the shuttle subject mapping. Example: "6a3ba7b12ea17bc9461eeace"
+  - The unique identifier for the Shuttle subject mapping. Example: "6a3ba7b12ea17bc9461eeace"
 - headers `DeleteShuttleSubjectMappingByIdV2026R0Headers`
   - Headers of deleteShuttleSubjectMappingByIdV2026R0 method
 
@@ -1099,14 +1099,14 @@ client.getShuttle().deleteShuttleSubjectMappingByIdV2026R0(resourceId)
 
 This function returns a value of type `void`.
 
-Returns an empty response when the shuttle subject mapping was
+Returns an empty response when the Shuttle subject mapping was
 successfully deleted.
 
 
-## List shuttle discovered subjects
+## List Shuttle discovered subjects
 
 Returns a paginated list of subjects discovered on the source system for
-the shuttle job identified by `job_id`.
+the Shuttle job identified by `job_id`.
 
 This operation is performed by calling function `getShuttleDiscoveredSubjectsV2026R0`.
 
@@ -1133,9 +1133,9 @@ This function returns a value of type `ShuttleDiscoveredSubjectsV2026R0`.
 Returns a paginated list of discovered subjects.
 
 
-## List shuttle path entries
+## List Shuttle path entries
 
-Returns a paginated list of source or target path entries for a shuttle
+Returns a paginated list of source or target path entries for a Shuttle
 job. Call with only `job_id` and `side` to list the roots, then browse one
 level at a time using `path`, `path_id`, or both. Each entry includes
 `path`, `path_id`, `is_directory`, and a `scope` object (`account` or
@@ -1164,12 +1164,12 @@ client.getShuttle().getShuttlePathEntriesV2026R0(new GetShuttlePathEntriesV2026R
 
 This function returns a value of type `ShuttlePathEntriesV2026R0`.
 
-Returns a paginated list of shuttle path entries.
+Returns a paginated list of Shuttle path entries.
 
 
-## List shuttle mapping errors
+## List Shuttle mapping errors
 
-Returns a paginated list of mapping errors for a shuttle job. Only the latest
+Returns a paginated list of mapping errors for a Shuttle job. Only the latest
 record for each error is returned. The revision field identifies the mapping
 revision in which that error was generated.
 
@@ -1195,12 +1195,12 @@ client.getShuttle().getShuttleMappingErrorsV2026R0(new GetShuttleMappingErrorsV2
 
 This function returns a value of type `ShuttleMappingErrorsV2026R0`.
 
-Returns a paginated list of shuttle mapping errors.
+Returns a paginated list of Shuttle mapping errors.
 
 
-## List shuttle reports
+## List Shuttle reports
 
-Returns a paginated list of reports generated for the shuttle run
+Returns a paginated list of reports generated for the Shuttle run
 identified by `run_id`.
 
 This operation is performed by calling function `getShuttleReportsV2026R0`.
@@ -1225,12 +1225,12 @@ client.getShuttle().getShuttleReportsV2026R0(new GetShuttleReportsV2026R0QueryPa
 
 This function returns a value of type `ShuttleReportsV2026R0`.
 
-Returns a paginated list of shuttle reports.
+Returns a paginated list of Shuttle reports.
 
 
-## Create shuttle report
+## Create Shuttle report
 
-Requests asynchronous generation of a report for a shuttle run. The
+Requests asynchronous generation of a report for a Shuttle run. The
 report is returned immediately in `pending` or `processing` status.
 Poll `GET /shuttle_reports/{shuttle_report_id}` while `status` is
 `pending` or `processing`. Stop when `status` is `complete`, `failed`,
@@ -1259,15 +1259,15 @@ client.getShuttle().createShuttleReportV2026R0(new ShuttleReportCreateRequestV20
 
 This function returns a value of type `ShuttleReportV2026R0`.
 
-The report was accepted for generation. Returns the shuttle report;
+The report was accepted for generation. Returns the Shuttle report;
 generation continues asynchronously. Repeating this request with the
 same parameters reuses the existing report instead of creating a
 duplicate.
 
 
-## Get shuttle report by ID
+## Get Shuttle report by ID
 
-Returns details for a single shuttle report identified by its ID,
+Returns details for a single Shuttle report identified by its ID,
 including generation status and, once generation finishes, the Box
 output reference.
 
@@ -1284,7 +1284,7 @@ client.getShuttle().getShuttleReportByIdV2026R0(resourceId)
 ### Arguments
 
 - shuttleReportId `String`
-  - The unique identifier for the shuttle report. Example: "6a3ba8d14f2c91e8370b4d12"
+  - The unique identifier for the Shuttle report. Example: "6a3ba8d14f2c91e8370b4d12"
 - headers `GetShuttleReportByIdV2026R0Headers`
   - Headers of getShuttleReportByIdV2026R0 method
 
@@ -1293,6 +1293,6 @@ client.getShuttle().getShuttleReportByIdV2026R0(resourceId)
 
 This function returns a value of type `ShuttleReportV2026R0`.
 
-Returns the shuttle report.
+Returns the Shuttle report.
 
 

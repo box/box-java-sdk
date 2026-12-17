@@ -9,11 +9,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 import java.util.Objects;
 
-/** A paginated list of shuttle path mappings. */
+/** A paginated list of Shuttle path mappings. */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttlePathMappingsV2026R0 extends SerializableObject {
 
-  /** A list of shuttle path mappings. */
+  /** A list of Shuttle path mappings. */
   protected final List<ShuttlePathMappingV2026R0> entries;
 
   /**

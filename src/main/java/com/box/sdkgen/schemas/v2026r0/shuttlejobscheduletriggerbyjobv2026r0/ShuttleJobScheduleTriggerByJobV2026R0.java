@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
 /**
- * A job-based trigger that starts this schedule after another shuttle job's run meets a condition.
+ * A job-based trigger that starts this schedule after another Shuttle job's run meets a condition.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobScheduleTriggerByJobV2026R0 extends SerializableObject {
@@ -26,7 +26,7 @@ public class ShuttleJobScheduleTriggerByJobV2026R0 extends SerializableObject {
               .ShuttleJobScheduleTriggerByJobV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttleJobScheduleTriggerByJobV2026R0TypeField> type;
 
-  /** The unique identifier of the shuttle job whose run starts this schedule. */
+  /** The unique identifier of the Shuttle job whose run starts this schedule. */
   @JsonProperty("triggered_by_job_id")
   protected final String triggeredByJobId;
 

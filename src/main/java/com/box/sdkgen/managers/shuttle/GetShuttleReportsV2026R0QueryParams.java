@@ -2,7 +2,7 @@ package com.box.sdkgen.managers.shuttle;
 
 public class GetShuttleReportsV2026R0QueryParams {
 
-  /** The unique identifier of the shuttle run whose reports to list. */
+  /** The unique identifier of the Shuttle run whose reports to list. */
   public final String runId;
 
   /**

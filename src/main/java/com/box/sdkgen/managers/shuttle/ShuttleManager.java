@@ -61,14 +61,14 @@ public class ShuttleManager {
     this.networkSession = builder.networkSession;
   }
 
-  /** Returns a paginated list of shuttle systems accessible to the authenticated user. */
+  /** Returns a paginated list of Shuttle systems accessible to the authenticated user. */
   public ShuttleSystemsV2026R0 getShuttleSystemsV2026R0() {
     return getShuttleSystemsV2026R0(
         new GetShuttleSystemsV2026R0QueryParams(), new GetShuttleSystemsV2026R0Headers());
   }
 
   /**
-   * Returns a paginated list of shuttle systems accessible to the authenticated user.
+   * Returns a paginated list of Shuttle systems accessible to the authenticated user.
    *
    * @param queryParams Query parameters of getShuttleSystemsV2026R0 method
    */
@@ -78,7 +78,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of shuttle systems accessible to the authenticated user.
+   * Returns a paginated list of Shuttle systems accessible to the authenticated user.
    *
    * @param headers Headers of getShuttleSystemsV2026R0 method
    */
@@ -87,7 +87,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of shuttle systems accessible to the authenticated user.
+   * Returns a paginated list of Shuttle systems accessible to the authenticated user.
    *
    * @param queryParams Query parameters of getShuttleSystemsV2026R0 method
    * @param headers Headers of getShuttleSystemsV2026R0 method
@@ -124,7 +124,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Creates a new shuttle system. Only Windows agent systems can be created through the public API;
+   * Creates a new Shuttle system. Only Windows agent systems can be created through the public API;
    * other system types must be configured through the Shuttle application.
    *
    * @param requestBody Request body of createShuttleSystemV2026R0 method
@@ -135,7 +135,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Creates a new shuttle system. Only Windows agent systems can be created through the public API;
+   * Creates a new Shuttle system. Only Windows agent systems can be created through the public API;
    * other system types must be configured through the Shuttle application.
    *
    * @param requestBody Request body of createShuttleSystemV2026R0 method
@@ -169,10 +169,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle system identified by its ID, including its type and
+   * Returns details for a single Shuttle system identified by its ID, including its type and
    * connection state.
    *
-   * @param shuttleSystemId The unique identifier for the shuttle system. Example:
+   * @param shuttleSystemId The unique identifier for the Shuttle system. Example:
    *     "6a315c0754833bfc5df067bf"
    */
   public ShuttleSystemV2026R0 getShuttleSystemByIdV2026R0(String shuttleSystemId) {
@@ -180,10 +180,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle system identified by its ID, including its type and
+   * Returns details for a single Shuttle system identified by its ID, including its type and
    * connection state.
    *
-   * @param shuttleSystemId The unique identifier for the shuttle system. Example:
+   * @param shuttleSystemId The unique identifier for the Shuttle system. Example:
    *     "6a315c0754833bfc5df067bf"
    * @param headers Headers of getShuttleSystemByIdV2026R0 method
    */
@@ -214,10 +214,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle system identified by its ID. Only the
+   * Updates the mutable properties of an existing Shuttle system identified by its ID. Only the
    * fields supplied in the request body are changed.
    *
-   * @param shuttleSystemId The unique identifier for the shuttle system. Example:
+   * @param shuttleSystemId The unique identifier for the Shuttle system. Example:
    *     "6a315c0754833bfc5df067bf"
    * @param requestBody Request body of updateShuttleSystemByIdV2026R0 method
    */
@@ -228,10 +228,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle system identified by its ID. Only the
+   * Updates the mutable properties of an existing Shuttle system identified by its ID. Only the
    * fields supplied in the request body are changed.
    *
-   * @param shuttleSystemId The unique identifier for the shuttle system. Example:
+   * @param shuttleSystemId The unique identifier for the Shuttle system. Example:
    *     "6a315c0754833bfc5df067bf"
    * @param requestBody Request body of updateShuttleSystemByIdV2026R0 method
    * @param headers Headers of updateShuttleSystemByIdV2026R0 method
@@ -267,10 +267,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle system identified by its ID. This does not affect content that
+   * Permanently deletes the Shuttle system identified by its ID. This does not affect content that
    * has already been migrated.
    *
-   * @param shuttleSystemId The unique identifier for the shuttle system. Example:
+   * @param shuttleSystemId The unique identifier for the Shuttle system. Example:
    *     "6a315c0754833bfc5df067bf"
    */
   public void deleteShuttleSystemByIdV2026R0(String shuttleSystemId) {
@@ -278,10 +278,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle system identified by its ID. This does not affect content that
+   * Permanently deletes the Shuttle system identified by its ID. This does not affect content that
    * has already been migrated.
    *
-   * @param shuttleSystemId The unique identifier for the shuttle system. Example:
+   * @param shuttleSystemId The unique identifier for the Shuttle system. Example:
    *     "6a315c0754833bfc5df067bf"
    * @param headers Headers of deleteShuttleSystemByIdV2026R0 method
    */
@@ -311,10 +311,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Issues a new installation token for the Windows shuttle system identified by its ID. Paste the
+   * Issues a new installation token for the Windows Shuttle system identified by its ID. Paste the
    * returned token into the Windows agent installer to register the agent with this system.
    *
-   * @param shuttleSystemId The unique identifier for the shuttle system. Example:
+   * @param shuttleSystemId The unique identifier for the Shuttle system. Example:
    *     "6a315c0754833bfc5df067bf"
    */
   public ShuttleAgentCredentialsV2026R0 createShuttleSystemIssueRegistrationTokenV2026R0(
@@ -324,10 +324,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Issues a new installation token for the Windows shuttle system identified by its ID. Paste the
+   * Issues a new installation token for the Windows Shuttle system identified by its ID. Paste the
    * returned token into the Windows agent installer to register the agent with this system.
    *
-   * @param shuttleSystemId The unique identifier for the shuttle system. Example:
+   * @param shuttleSystemId The unique identifier for the Shuttle system. Example:
    *     "6a315c0754833bfc5df067bf"
    * @param headers Headers of createShuttleSystemIssueRegistrationTokenV2026R0 method
    */
@@ -358,14 +358,14 @@ public class ShuttleManager {
     return JsonManager.deserialize(response.getData(), ShuttleAgentCredentialsV2026R0.class);
   }
 
-  /** Returns a paginated list of shuttle jobs accessible to the authenticated user. */
+  /** Returns a paginated list of Shuttle jobs accessible to the authenticated user. */
   public ShuttleJobsV2026R0 getShuttleJobsV2026R0() {
     return getShuttleJobsV2026R0(
         new GetShuttleJobsV2026R0QueryParams(), new GetShuttleJobsV2026R0Headers());
   }
 
   /**
-   * Returns a paginated list of shuttle jobs accessible to the authenticated user.
+   * Returns a paginated list of Shuttle jobs accessible to the authenticated user.
    *
    * @param queryParams Query parameters of getShuttleJobsV2026R0 method
    */
@@ -374,7 +374,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of shuttle jobs accessible to the authenticated user.
+   * Returns a paginated list of Shuttle jobs accessible to the authenticated user.
    *
    * @param headers Headers of getShuttleJobsV2026R0 method
    */
@@ -383,7 +383,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of shuttle jobs accessible to the authenticated user.
+   * Returns a paginated list of Shuttle jobs accessible to the authenticated user.
    *
    * @param queryParams Query parameters of getShuttleJobsV2026R0 method
    * @param headers Headers of getShuttleJobsV2026R0 method
@@ -420,7 +420,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Creates a new shuttle job that describes a migration from the given source system into Box.
+   * Creates a new Shuttle job that describes a migration from the given source system into Box.
    *
    * @param requestBody Request body of createShuttleJobV2026R0 method
    */
@@ -429,7 +429,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Creates a new shuttle job that describes a migration from the given source system into Box.
+   * Creates a new Shuttle job that describes a migration from the given source system into Box.
    *
    * @param requestBody Request body of createShuttleJobV2026R0 method
    * @param headers Headers of createShuttleJobV2026R0 method
@@ -462,10 +462,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle job identified by its ID, including its current state,
+   * Returns details for a single Shuttle job identified by its ID, including its current state,
    * mapping-preparation state, and configured source system.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    */
   public ShuttleJobV2026R0 getShuttleJobByIdV2026R0(String shuttleJobId) {
@@ -473,10 +473,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle job identified by its ID, including its current state,
+   * Returns details for a single Shuttle job identified by its ID, including its current state,
    * mapping-preparation state, and configured source system.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param headers Headers of getShuttleJobByIdV2026R0 method
    */
@@ -507,10 +507,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle job identified by its ID. Only the fields
+   * Updates the mutable properties of an existing Shuttle job identified by its ID. Only the fields
    * supplied in the request body are changed.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param requestBody Request body of updateShuttleJobByIdV2026R0 method
    */
@@ -521,10 +521,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle job identified by its ID. Only the fields
+   * Updates the mutable properties of an existing Shuttle job identified by its ID. Only the fields
    * supplied in the request body are changed.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param requestBody Request body of updateShuttleJobByIdV2026R0 method
    * @param headers Headers of updateShuttleJobByIdV2026R0 method
@@ -560,10 +560,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle job identified by its ID. This does not affect content that has
+   * Permanently deletes the Shuttle job identified by its ID. This does not affect content that has
    * already been migrated.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    */
   public void deleteShuttleJobByIdV2026R0(String shuttleJobId) {
@@ -571,10 +571,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle job identified by its ID. This does not affect content that has
+   * Permanently deletes the Shuttle job identified by its ID. This does not affect content that has
    * already been migrated.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param headers Headers of deleteShuttleJobByIdV2026R0 method
    */
@@ -606,7 +606,7 @@ public class ShuttleManager {
   /**
    * Starts the job in the given mode. When no body is provided the job runs in simulation mode.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    */
   public void createShuttleJobStartV2026R0(String shuttleJobId) {
@@ -616,7 +616,7 @@ public class ShuttleManager {
   /**
    * Starts the job in the given mode. When no body is provided the job runs in simulation mode.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param requestBody Request body of createShuttleJobStartV2026R0 method
    */
@@ -629,7 +629,7 @@ public class ShuttleManager {
   /**
    * Starts the job in the given mode. When no body is provided the job runs in simulation mode.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param headers Headers of createShuttleJobStartV2026R0 method
    */
@@ -641,7 +641,7 @@ public class ShuttleManager {
   /**
    * Starts the job in the given mode. When no body is provided the job runs in simulation mode.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param requestBody Request body of createShuttleJobStartV2026R0 method
    * @param headers Headers of createShuttleJobStartV2026R0 method
@@ -677,10 +677,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Stops a running shuttle job identified by its ID. Any work already in progress is allowed to
+   * Stops a running Shuttle job identified by its ID. Any work already in progress is allowed to
    * finish before the job transitions to a stopped state.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    */
   public void createShuttleJobStopV2026R0(String shuttleJobId) {
@@ -688,10 +688,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Stops a running shuttle job identified by its ID. Any work already in progress is allowed to
+   * Stops a running Shuttle job identified by its ID. Any work already in progress is allowed to
    * finish before the job transitions to a stopped state.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param headers Headers of createShuttleJobStopV2026R0 method
    */
@@ -725,7 +725,7 @@ public class ShuttleManager {
    * Validates the configured account and path mappings before a transfer. Only relevant when
    * account mapping is enabled.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    */
   public void createShuttleJobPrepareMigrationV2026R0(String shuttleJobId) {
@@ -737,7 +737,7 @@ public class ShuttleManager {
    * Validates the configured account and path mappings before a transfer. Only relevant when
    * account mapping is enabled.
    *
-   * @param shuttleJobId The unique identifier for the shuttle job. Example:
+   * @param shuttleJobId The unique identifier for the Shuttle job. Example:
    *     "6a3ba68e810d9156194530a1"
    * @param headers Headers of createShuttleJobPrepareMigrationV2026R0 method
    */
@@ -768,7 +768,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of runs for the shuttle job identified by `job_id`.
+   * Returns a paginated list of runs for the Shuttle job identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttleRunsV2026R0 method
    */
@@ -777,7 +777,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of runs for the shuttle job identified by `job_id`.
+   * Returns a paginated list of runs for the Shuttle job identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttleRunsV2026R0 method
    * @param headers Headers of getShuttleRunsV2026R0 method
@@ -815,10 +815,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle run identified by its ID, including its mode, state,
+   * Returns details for a single Shuttle run identified by its ID, including its mode, state,
    * timing, and transfer statistics.
    *
-   * @param shuttleRunId The unique identifier for the shuttle run, in the form
+   * @param shuttleRunId The unique identifier for the Shuttle run, in the form
    *     `{job_id}:{run_number}`. Example: "6a3ba68e810d9156194530a1:42"
    */
   public ShuttleRunV2026R0 getShuttleRunByIdV2026R0(String shuttleRunId) {
@@ -826,10 +826,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle run identified by its ID, including its mode, state,
+   * Returns details for a single Shuttle run identified by its ID, including its mode, state,
    * timing, and transfer statistics.
    *
-   * @param shuttleRunId The unique identifier for the shuttle run, in the form
+   * @param shuttleRunId The unique identifier for the Shuttle run, in the form
    *     `{job_id}:{run_number}`. Example: "6a3ba68e810d9156194530a1:42"
    * @param headers Headers of getShuttleRunByIdV2026R0 method
    */
@@ -860,7 +860,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of schedules for the shuttle job identified by `job_id`.
+   * Returns a paginated list of schedules for the Shuttle job identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttleJobSchedulesV2026R0 method
    */
@@ -870,7 +870,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of schedules for the shuttle job identified by `job_id`.
+   * Returns a paginated list of schedules for the Shuttle job identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttleJobSchedulesV2026R0 method
    * @param headers Headers of getShuttleJobSchedulesV2026R0 method
@@ -909,7 +909,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Creates a schedule that starts runs of the shuttle job identified by `job_id`. The schedule
+   * Creates a schedule that starts runs of the Shuttle job identified by `job_id`. The schedule
    * starts a run either at a wall-clock time or after another job's run meets a condition.
    * Schedules cannot start a run in `scan` mode.
    *
@@ -922,7 +922,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Creates a schedule that starts runs of the shuttle job identified by `job_id`. The schedule
+   * Creates a schedule that starts runs of the Shuttle job identified by `job_id`. The schedule
    * starts a run either at a wall-clock time or after another job's run meets a condition.
    * Schedules cannot start a run in `scan` mode.
    *
@@ -958,9 +958,9 @@ public class ShuttleManager {
   }
 
   /**
-   * Retrieves the shuttle job schedule identified by its ID.
+   * Retrieves the Shuttle job schedule identified by its ID.
    *
-   * @param shuttleJobScheduleId The unique identifier for the shuttle job schedule. Example:
+   * @param shuttleJobScheduleId The unique identifier for the Shuttle job schedule. Example:
    *     "7c1ba68e810d9156194530b2"
    */
   public ShuttleJobScheduleV2026R0 getShuttleJobScheduleByIdV2026R0(String shuttleJobScheduleId) {
@@ -969,9 +969,9 @@ public class ShuttleManager {
   }
 
   /**
-   * Retrieves the shuttle job schedule identified by its ID.
+   * Retrieves the Shuttle job schedule identified by its ID.
    *
-   * @param shuttleJobScheduleId The unique identifier for the shuttle job schedule. Example:
+   * @param shuttleJobScheduleId The unique identifier for the Shuttle job schedule. Example:
    *     "7c1ba68e810d9156194530b2"
    * @param headers Headers of getShuttleJobScheduleByIdV2026R0 method
    */
@@ -1002,10 +1002,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle job schedule identified by its ID. Only
+   * Updates the mutable properties of an existing Shuttle job schedule identified by its ID. Only
    * the fields supplied in the request body are changed. The owning job cannot be changed.
    *
-   * @param shuttleJobScheduleId The unique identifier for the shuttle job schedule. Example:
+   * @param shuttleJobScheduleId The unique identifier for the Shuttle job schedule. Example:
    *     "7c1ba68e810d9156194530b2"
    * @param requestBody Request body of updateShuttleJobScheduleByIdV2026R0 method
    */
@@ -1016,10 +1016,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle job schedule identified by its ID. Only
+   * Updates the mutable properties of an existing Shuttle job schedule identified by its ID. Only
    * the fields supplied in the request body are changed. The owning job cannot be changed.
    *
-   * @param shuttleJobScheduleId The unique identifier for the shuttle job schedule. Example:
+   * @param shuttleJobScheduleId The unique identifier for the Shuttle job schedule. Example:
    *     "7c1ba68e810d9156194530b2"
    * @param requestBody Request body of updateShuttleJobScheduleByIdV2026R0 method
    * @param headers Headers of updateShuttleJobScheduleByIdV2026R0 method
@@ -1055,10 +1055,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle job schedule identified by its ID. This does not affect runs
+   * Permanently deletes the Shuttle job schedule identified by its ID. This does not affect runs
    * that have already started.
    *
-   * @param shuttleJobScheduleId The unique identifier for the shuttle job schedule. Example:
+   * @param shuttleJobScheduleId The unique identifier for the Shuttle job schedule. Example:
    *     "7c1ba68e810d9156194530b2"
    */
   public void deleteShuttleJobScheduleByIdV2026R0(String shuttleJobScheduleId) {
@@ -1067,10 +1067,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle job schedule identified by its ID. This does not affect runs
+   * Permanently deletes the Shuttle job schedule identified by its ID. This does not affect runs
    * that have already started.
    *
-   * @param shuttleJobScheduleId The unique identifier for the shuttle job schedule. Example:
+   * @param shuttleJobScheduleId The unique identifier for the Shuttle job schedule. Example:
    *     "7c1ba68e810d9156194530b2"
    * @param headers Headers of deleteShuttleJobScheduleByIdV2026R0 method
    */
@@ -1100,7 +1100,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of path mappings for the shuttle job identified by `job_id`.
+   * Returns a paginated list of path mappings for the Shuttle job identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttlePathMappingsV2026R0 method
    */
@@ -1110,7 +1110,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of path mappings for the shuttle job identified by `job_id`.
+   * Returns a paginated list of path mappings for the Shuttle job identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttlePathMappingsV2026R0 method
    * @param headers Headers of getShuttlePathMappingsV2026R0 method
@@ -1150,7 +1150,7 @@ public class ShuttleManager {
 
   /**
    * Creates a path mapping that connects a source location on the migrated system to a destination
-   * in Box for the given shuttle job.
+   * in Box for the given Shuttle job.
    *
    * @param requestBody Request body of createShuttlePathMappingV2026R0 method
    */
@@ -1162,7 +1162,7 @@ public class ShuttleManager {
 
   /**
    * Creates a path mapping that connects a source location on the migrated system to a destination
-   * in Box for the given shuttle job.
+   * in Box for the given Shuttle job.
    *
    * @param requestBody Request body of createShuttlePathMappingV2026R0 method
    * @param headers Headers of createShuttlePathMappingV2026R0 method
@@ -1196,10 +1196,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle path mapping identified by its ID, including the source
+   * Returns details for a single Shuttle path mapping identified by its ID, including the source
    * location and destination, if any.
    *
-   * @param shuttlePathMappingId The unique identifier for the shuttle path mapping. Example:
+   * @param shuttlePathMappingId The unique identifier for the Shuttle path mapping. Example:
    *     "6a3ba7a24ea17bc9461eeacd"
    */
   public ShuttlePathMappingV2026R0 getShuttlePathMappingByIdV2026R0(String shuttlePathMappingId) {
@@ -1208,10 +1208,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle path mapping identified by its ID, including the source
+   * Returns details for a single Shuttle path mapping identified by its ID, including the source
    * location and destination, if any.
    *
-   * @param shuttlePathMappingId The unique identifier for the shuttle path mapping. Example:
+   * @param shuttlePathMappingId The unique identifier for the Shuttle path mapping. Example:
    *     "6a3ba7a24ea17bc9461eeacd"
    * @param headers Headers of getShuttlePathMappingByIdV2026R0 method
    */
@@ -1242,10 +1242,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle path mapping identified by its ID. Only
+   * Updates the mutable properties of an existing Shuttle path mapping identified by its ID. Only
    * the fields supplied in the request body are changed.
    *
-   * @param shuttlePathMappingId The unique identifier for the shuttle path mapping. Example:
+   * @param shuttlePathMappingId The unique identifier for the Shuttle path mapping. Example:
    *     "6a3ba7a24ea17bc9461eeacd"
    * @param requestBody Request body of updateShuttlePathMappingByIdV2026R0 method
    */
@@ -1256,10 +1256,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle path mapping identified by its ID. Only
+   * Updates the mutable properties of an existing Shuttle path mapping identified by its ID. Only
    * the fields supplied in the request body are changed.
    *
-   * @param shuttlePathMappingId The unique identifier for the shuttle path mapping. Example:
+   * @param shuttlePathMappingId The unique identifier for the Shuttle path mapping. Example:
    *     "6a3ba7a24ea17bc9461eeacd"
    * @param requestBody Request body of updateShuttlePathMappingByIdV2026R0 method
    * @param headers Headers of updateShuttlePathMappingByIdV2026R0 method
@@ -1295,10 +1295,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle path mapping identified by its ID. This does not affect content
+   * Permanently deletes the Shuttle path mapping identified by its ID. This does not affect content
    * that has already been migrated.
    *
-   * @param shuttlePathMappingId The unique identifier for the shuttle path mapping. Example:
+   * @param shuttlePathMappingId The unique identifier for the Shuttle path mapping. Example:
    *     "6a3ba7a24ea17bc9461eeacd"
    */
   public void deleteShuttlePathMappingByIdV2026R0(String shuttlePathMappingId) {
@@ -1307,10 +1307,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle path mapping identified by its ID. This does not affect content
+   * Permanently deletes the Shuttle path mapping identified by its ID. This does not affect content
    * that has already been migrated.
    *
-   * @param shuttlePathMappingId The unique identifier for the shuttle path mapping. Example:
+   * @param shuttlePathMappingId The unique identifier for the Shuttle path mapping. Example:
    *     "6a3ba7a24ea17bc9461eeacd"
    * @param headers Headers of deleteShuttlePathMappingByIdV2026R0 method
    */
@@ -1490,7 +1490,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of subject mappings for the shuttle job identified by `job_id`.
+   * Returns a paginated list of subject mappings for the Shuttle job identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttleSubjectMappingsV2026R0 method
    */
@@ -1501,7 +1501,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of subject mappings for the shuttle job identified by `job_id`.
+   * Returns a paginated list of subject mappings for the Shuttle job identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttleSubjectMappingsV2026R0 method
    * @param headers Headers of getShuttleSubjectMappingsV2026R0 method
@@ -1541,7 +1541,7 @@ public class ShuttleManager {
 
   /**
    * Creates a subject mapping that connects a discovered source subject to a Box user or group for
-   * the given shuttle job.
+   * the given Shuttle job.
    *
    * @param requestBody Request body of createShuttleSubjectMappingV2026R0 method
    */
@@ -1553,7 +1553,7 @@ public class ShuttleManager {
 
   /**
    * Creates a subject mapping that connects a discovered source subject to a Box user or group for
-   * the given shuttle job.
+   * the given Shuttle job.
    *
    * @param requestBody Request body of createShuttleSubjectMappingV2026R0 method
    * @param headers Headers of createShuttleSubjectMappingV2026R0 method
@@ -1587,10 +1587,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle subject mapping identified by its ID, including the source
+   * Returns details for a single Shuttle subject mapping identified by its ID, including the source
    * subject and Box target, if any.
    *
-   * @param shuttleSubjectMappingId The unique identifier for the shuttle subject mapping. Example:
+   * @param shuttleSubjectMappingId The unique identifier for the Shuttle subject mapping. Example:
    *     "6a3ba7b12ea17bc9461eeace"
    */
   public ShuttleSubjectMappingV2026R0 getShuttleSubjectMappingByIdV2026R0(
@@ -1600,10 +1600,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle subject mapping identified by its ID, including the source
+   * Returns details for a single Shuttle subject mapping identified by its ID, including the source
    * subject and Box target, if any.
    *
-   * @param shuttleSubjectMappingId The unique identifier for the shuttle subject mapping. Example:
+   * @param shuttleSubjectMappingId The unique identifier for the Shuttle subject mapping. Example:
    *     "6a3ba7b12ea17bc9461eeace"
    * @param headers Headers of getShuttleSubjectMappingByIdV2026R0 method
    */
@@ -1634,10 +1634,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle subject mapping identified by its ID.
+   * Updates the mutable properties of an existing Shuttle subject mapping identified by its ID.
    * Only the fields supplied in the request body are changed.
    *
-   * @param shuttleSubjectMappingId The unique identifier for the shuttle subject mapping. Example:
+   * @param shuttleSubjectMappingId The unique identifier for the Shuttle subject mapping. Example:
    *     "6a3ba7b12ea17bc9461eeace"
    * @param requestBody Request body of updateShuttleSubjectMappingByIdV2026R0 method
    */
@@ -1648,10 +1648,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Updates the mutable properties of an existing shuttle subject mapping identified by its ID.
+   * Updates the mutable properties of an existing Shuttle subject mapping identified by its ID.
    * Only the fields supplied in the request body are changed.
    *
-   * @param shuttleSubjectMappingId The unique identifier for the shuttle subject mapping. Example:
+   * @param shuttleSubjectMappingId The unique identifier for the Shuttle subject mapping. Example:
    *     "6a3ba7b12ea17bc9461eeace"
    * @param requestBody Request body of updateShuttleSubjectMappingByIdV2026R0 method
    * @param headers Headers of updateShuttleSubjectMappingByIdV2026R0 method
@@ -1687,9 +1687,9 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle subject mapping identified by its ID.
+   * Permanently deletes the Shuttle subject mapping identified by its ID.
    *
-   * @param shuttleSubjectMappingId The unique identifier for the shuttle subject mapping. Example:
+   * @param shuttleSubjectMappingId The unique identifier for the Shuttle subject mapping. Example:
    *     "6a3ba7b12ea17bc9461eeace"
    */
   public void deleteShuttleSubjectMappingByIdV2026R0(String shuttleSubjectMappingId) {
@@ -1698,9 +1698,9 @@ public class ShuttleManager {
   }
 
   /**
-   * Permanently deletes the shuttle subject mapping identified by its ID.
+   * Permanently deletes the Shuttle subject mapping identified by its ID.
    *
-   * @param shuttleSubjectMappingId The unique identifier for the shuttle subject mapping. Example:
+   * @param shuttleSubjectMappingId The unique identifier for the Shuttle subject mapping. Example:
    *     "6a3ba7b12ea17bc9461eeace"
    * @param headers Headers of deleteShuttleSubjectMappingByIdV2026R0 method
    */
@@ -1730,7 +1730,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of subjects discovered on the source system for the shuttle job
+   * Returns a paginated list of subjects discovered on the source system for the Shuttle job
    * identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttleDiscoveredSubjectsV2026R0 method
@@ -1742,7 +1742,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of subjects discovered on the source system for the shuttle job
+   * Returns a paginated list of subjects discovered on the source system for the Shuttle job
    * identified by `job_id`.
    *
    * @param queryParams Query parameters of getShuttleDiscoveredSubjectsV2026R0 method
@@ -1782,7 +1782,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of source or target path entries for a shuttle job. Call with only
+   * Returns a paginated list of source or target path entries for a Shuttle job. Call with only
    * `job_id` and `side` to list the roots, then browse one level at a time using `path`, `path_id`,
    * or both. Each entry includes `path`, `path_id`, `is_directory`, and a `scope` object (`account`
    * or `shared_space`) so a mapping can be created from that row without extra browse state. Valid
@@ -1796,7 +1796,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of source or target path entries for a shuttle job. Call with only
+   * Returns a paginated list of source or target path entries for a Shuttle job. Call with only
    * `job_id` and `side` to list the roots, then browse one level at a time using `path`, `path_id`,
    * or both. Each entry includes `path`, `path_id`, `is_directory`, and a `scope` object (`account`
    * or `shared_space`) so a mapping can be created from that row without extra browse state. Valid
@@ -1843,7 +1843,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of mapping errors for a shuttle job. Only the latest record for each
+   * Returns a paginated list of mapping errors for a Shuttle job. Only the latest record for each
    * error is returned. The revision field identifies the mapping revision in which that error was
    * generated.
    *
@@ -1855,7 +1855,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of mapping errors for a shuttle job. Only the latest record for each
+   * Returns a paginated list of mapping errors for a Shuttle job. Only the latest record for each
    * error is returned. The revision field identifies the mapping revision in which that error was
    * generated.
    *
@@ -1896,7 +1896,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of reports generated for the shuttle run identified by `run_id`.
+   * Returns a paginated list of reports generated for the Shuttle run identified by `run_id`.
    *
    * @param queryParams Query parameters of getShuttleReportsV2026R0 method
    */
@@ -1906,7 +1906,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns a paginated list of reports generated for the shuttle run identified by `run_id`.
+   * Returns a paginated list of reports generated for the Shuttle run identified by `run_id`.
    *
    * @param queryParams Query parameters of getShuttleReportsV2026R0 method
    * @param headers Headers of getShuttleReportsV2026R0 method
@@ -1944,7 +1944,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Requests asynchronous generation of a report for a shuttle run. The report is returned
+   * Requests asynchronous generation of a report for a Shuttle run. The report is returned
    * immediately in `pending` or `processing` status. Poll `GET
    * /shuttle_reports/{shuttle_report_id}` while `status` is `pending` or `processing`. Stop when
    * `status` is `complete`, `failed`, `canceled`, or `unknown`. Repeating this request with the
@@ -1958,7 +1958,7 @@ public class ShuttleManager {
   }
 
   /**
-   * Requests asynchronous generation of a report for a shuttle run. The report is returned
+   * Requests asynchronous generation of a report for a Shuttle run. The report is returned
    * immediately in `pending` or `processing` status. Poll `GET
    * /shuttle_reports/{shuttle_report_id}` while `status` is `pending` or `processing`. Stop when
    * `status` is `complete`, `failed`, `canceled`, or `unknown`. Repeating this request with the
@@ -1995,10 +1995,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle report identified by its ID, including generation status
+   * Returns details for a single Shuttle report identified by its ID, including generation status
    * and, once generation finishes, the Box output reference.
    *
-   * @param shuttleReportId The unique identifier for the shuttle report. Example:
+   * @param shuttleReportId The unique identifier for the Shuttle report. Example:
    *     "6a3ba8d14f2c91e8370b4d12"
    */
   public ShuttleReportV2026R0 getShuttleReportByIdV2026R0(String shuttleReportId) {
@@ -2006,10 +2006,10 @@ public class ShuttleManager {
   }
 
   /**
-   * Returns details for a single shuttle report identified by its ID, including generation status
+   * Returns details for a single Shuttle report identified by its ID, including generation status
    * and, once generation finishes, the Box output reference.
    *
-   * @param shuttleReportId The unique identifier for the shuttle report. Example:
+   * @param shuttleReportId The unique identifier for the Shuttle report. Example:
    *     "6a3ba8d14f2c91e8370b4d12"
    * @param headers Headers of getShuttleReportByIdV2026R0 method
    */

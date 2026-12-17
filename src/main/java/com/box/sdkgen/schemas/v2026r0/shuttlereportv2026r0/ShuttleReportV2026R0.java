@@ -15,14 +15,14 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * A report generated asynchronously for a shuttle job run. Keep polling while `status` is `pending`
+ * A report generated asynchronously for a Shuttle job run. Keep polling while `status` is `pending`
  * or `processing`. Stop when `status` is `complete`, `failed`, `canceled`, or `unknown`. The
  * generated Box file or folder is `null` until generation finishes.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleReportV2026R0 extends SerializableObject {
 
-  /** The unique identifier for the shuttle report. */
+  /** The unique identifier for the Shuttle report. */
   protected final String id;
 
   /** The value will always be `shuttle_report`. */
@@ -32,7 +32,7 @@ public class ShuttleReportV2026R0 extends SerializableObject {
       using = ShuttleReportV2026R0TypeField.ShuttleReportV2026R0TypeFieldSerializer.class)
   protected EnumWrapper<ShuttleReportV2026R0TypeField> type;
 
-  /** The unique identifier of the shuttle run this report was generated for. */
+  /** The unique identifier of the Shuttle run this report was generated for. */
   @JsonProperty("run_id")
   protected final String runId;
 
