@@ -40,6 +40,9 @@ public class AiExtractStructured extends SerializableObject {
    * Estimates the likelihood that an extracted metadata field value is accurate and correct.
    * Displays a numerical and categorical confidence score to help users and automated systems
    * quickly determine extraction reliability.
+   *
+   * <p>Confidence scores are supported only for Gemini models. If you use `ai_agent` to override
+   * the model, choose a Gemini model to receive confidence scores.
    */
   @JsonProperty("include_confidence_score")
   protected Boolean includeConfidenceScore;

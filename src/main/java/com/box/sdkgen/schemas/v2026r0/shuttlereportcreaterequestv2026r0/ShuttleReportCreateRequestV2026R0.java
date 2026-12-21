@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * The request body used to generate a report for a shuttle run. Generation is asynchronous: the
+ * The request body used to generate a report for a Shuttle run. Generation is asynchronous: the
  * created report is returned immediately in `pending` or `processing` status. Poll `GET
  * /shuttle_reports/{shuttle_report_id}` while `status` is `pending` or `processing`. Stop when
  * `status` is `complete`, `failed`, `canceled`, or `unknown`. Repeating this request with the same
@@ -20,7 +20,7 @@ import java.util.Objects;
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleReportCreateRequestV2026R0 extends SerializableObject {
 
-  /** The unique identifier of the shuttle run to generate a report for. */
+  /** The unique identifier of the Shuttle run to generate a report for. */
   @JsonProperty("run_id")
   protected final String runId;
 

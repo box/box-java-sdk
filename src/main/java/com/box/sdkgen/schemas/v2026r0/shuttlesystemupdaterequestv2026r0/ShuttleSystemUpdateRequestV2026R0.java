@@ -5,11 +5,11 @@ import com.box.sdkgen.internal.SerializableObject;
 import com.fasterxml.jackson.annotation.JsonFilter;
 import java.util.Objects;
 
-/** The request body for updating a shuttle system. Only the fields supplied are changed. */
+/** The request body for updating a Shuttle system. Only the fields supplied are changed. */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleSystemUpdateRequestV2026R0 extends SerializableObject {
 
-  /** The updated display name for the shuttle system. */
+  /** The updated display name for the Shuttle system. */
   protected String name;
 
   public ShuttleSystemUpdateRequestV2026R0() {

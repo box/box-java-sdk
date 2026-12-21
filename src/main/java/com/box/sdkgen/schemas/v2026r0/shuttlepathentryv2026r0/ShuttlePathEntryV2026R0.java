@@ -14,7 +14,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
 /**
- * A browsable entry on the source or target system used to build shuttle path mappings. Shared
+ * A browsable entry on the source or target system used to build Shuttle path mappings. Shared
  * fields describe the node. `scope` is a discriminated object that identifies the mapping namespace
  * so a path mapping can be created from this row without extra browse state.
  */
