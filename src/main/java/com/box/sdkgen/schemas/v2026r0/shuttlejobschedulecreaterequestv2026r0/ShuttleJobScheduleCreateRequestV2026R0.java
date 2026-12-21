@@ -13,11 +13,11 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
-/** The request body used to create a shuttle job schedule. */
+/** The request body used to create a Shuttle job schedule. */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleJobScheduleCreateRequestV2026R0 extends SerializableObject {
 
-  /** The unique identifier of the shuttle job this schedule belongs to. */
+  /** The unique identifier of the Shuttle job this schedule belongs to. */
   @JsonProperty("job_id")
   protected final String jobId;
 

@@ -12,11 +12,11 @@ import com.fasterxml.jackson.annotation.JsonFilter;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
-/** The request body used to create a new shuttle path mapping. */
+/** The request body used to create a new Shuttle path mapping. */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttlePathMappingCreateRequestV2026R0 extends SerializableObject {
 
-  /** The unique identifier of the shuttle job this mapping belongs to. */
+  /** The unique identifier of the Shuttle job this mapping belongs to. */
   @JsonProperty("job_id")
   protected final String jobId;
 

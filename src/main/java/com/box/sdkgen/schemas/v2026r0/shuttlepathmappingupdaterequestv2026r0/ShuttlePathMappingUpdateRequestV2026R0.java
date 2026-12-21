@@ -13,7 +13,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * The request body used to update an existing shuttle path mapping. Only the fields supplied in the
+ * The request body used to update an existing Shuttle path mapping. Only the fields supplied in the
  * request body are changed. `job_id`, `id`, and `type` are immutable.
  */
 @JsonFilter("nullablePropertyFilter")

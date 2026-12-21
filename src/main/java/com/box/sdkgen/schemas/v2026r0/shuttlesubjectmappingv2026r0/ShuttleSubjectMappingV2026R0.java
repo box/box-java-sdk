@@ -13,13 +13,13 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
 /**
- * A standard representation of a shuttle subject mapping. A subject mapping connects a discovered
+ * A standard representation of a Shuttle subject mapping. A subject mapping connects a discovered
  * source subject to a Box user or group, or marks the subject as skipped.
  */
 @JsonFilter("nullablePropertyFilter")
 public class ShuttleSubjectMappingV2026R0 extends SerializableObject {
 
-  /** The unique identifier for the shuttle subject mapping. */
+  /** The unique identifier for the Shuttle subject mapping. */
   protected final String id;
 
   /** The value will always be `shuttle_subject_mapping`. */
@@ -33,7 +33,7 @@ public class ShuttleSubjectMappingV2026R0 extends SerializableObject {
               .class)
   protected EnumWrapper<ShuttleSubjectMappingV2026R0TypeField> type;
 
-  /** The unique identifier of the shuttle job this mapping belongs to. */
+  /** The unique identifier of the Shuttle job this mapping belongs to. */
   @JsonProperty("job_id")
   protected final String jobId;
 

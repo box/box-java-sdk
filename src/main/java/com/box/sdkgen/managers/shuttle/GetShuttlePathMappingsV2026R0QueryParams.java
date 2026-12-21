@@ -2,7 +2,7 @@ package com.box.sdkgen.managers.shuttle;
 
 public class GetShuttlePathMappingsV2026R0QueryParams {
 
-  /** The unique identifier of the shuttle job whose path mappings to list. */
+  /** The unique identifier of the Shuttle job whose path mappings to list. */
   public final String jobId;
 
   /**

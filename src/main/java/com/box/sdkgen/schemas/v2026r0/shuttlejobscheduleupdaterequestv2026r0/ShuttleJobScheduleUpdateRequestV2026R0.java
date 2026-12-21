@@ -14,7 +14,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Objects;
 
 /**
- * The request body used to update an existing shuttle job schedule. Only the fields supplied in the
+ * The request body used to update an existing Shuttle job schedule. Only the fields supplied in the
  * request body are changed.
  */
 @JsonFilter("nullablePropertyFilter")
