@@ -29,10 +29,13 @@ import java.net.ProtocolException;
 import java.net.Proxy;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -53,6 +56,8 @@ public class BoxNetworkClient implements NetworkClient {
   private static final double RANDOM_FACTOR = 0.5;
   private static final int DEFAULT_HTTP_PORT = 80;
   private static final int DEFAULT_HTTPS_PORT = 443;
+  private static final Set<String> SENSITIVE_REDIRECT_HEADERS =
+      new HashSet<>(Arrays.asList("authorization", "boxapi", "cookie", "proxy-authorization"));
 
   protected OkHttpClient httpClient;
 
@@ -268,6 +273,10 @@ public class BoxNetworkClient implements NetworkClient {
         return fetch(
             new FetchOptions.Builder(fetchResponse.getHeaders().get("Location"), "GET")
                 .responseFormat(fetchOptions.getResponseFormat())
+                .headers(
+                    sameOrigin
+                        ? fetchOptions.getHeaders()
+                        : withoutSensitiveHeaders(fetchOptions.getHeaders()))
                 .auth(sameOrigin ? fetchOptions.getAuth() : null)
                 .networkSession(networkSession)
                 .build());
@@ -285,6 +294,16 @@ public class BoxNetworkClient implements NetworkClient {
           fetchOptions.getContentType(),
           networkSession.getDataSanitizer());
     }
+  }
+
+  private static Map<String, String> withoutSensitiveHeaders(Map<String, String> headers) {
+    if (headers == null) {
+      return null;
+    }
+    return headers.entrySet().stream()
+        .filter(
+            entry -> !SENSITIVE_REDIRECT_HEADERS.contains(entry.getKey().toLowerCase(Locale.ROOT)))
+        .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
   }
 
   private static FetchOptions applyInterceptors(
